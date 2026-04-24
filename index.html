@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antimicrobial Reference &mdash; MoA &amp; MoR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <style>
+/* ── Reset & tokens ─────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+
+:root,[data-theme="light"]{
+  --font-display:'DM Serif Display',Georgia,serif;
+  --font-body:'DM Sans','Helvetica Neue',sans-serif;
+  --text-xs:clamp(0.72rem,0.68rem + 0.2vw,0.82rem);
+  --text-sm:clamp(0.85rem,0.78rem + 0.3vw,0.95rem);
+  --text-base:clamp(0.95rem,0.88rem + 0.3vw,1.05rem);
+  --text-lg:clamp(1.1rem,0.95rem + 0.6vw,1.4rem);
+  --text-xl:clamp(1.4rem,1.1rem + 1.2vw,2.1rem);
+  --sp1:.25rem;--sp2:.5rem;--sp3:.75rem;--sp4:1rem;--sp5:1.25rem;--sp6:1.5rem;--sp8:2rem;--sp10:2.5rem;--sp12:3rem;
+  --r-sm:.375rem;--r-md:.5rem;--r-lg:.75rem;--r-xl:1rem;--r-full:9999px;
+  --tr:180ms cubic-bezier(.16,1,.3,1);
+
+  --bg:#f5f4f0;--surface:#faf9f6;--surface2:#fff;--surface-off:#efede8;
+  --border:#dbd8d1;--divider:#e5e3de;
+  --text:#1e1c16;--text-m:#706f6b;--text-f:#b8b7b2;--text-inv:#faf9f6;
+  --pri:#006a6f;--pri-h:#004e52;--pri-a:#003538;--pri-hl:#ccdcdb;--pri-pale:#edf4f4;
+  --moa-bg:#f0f4ff;--moa-b:#c7d4f6;--moa-h:#2d52b8;--moa-i:#3b63d6;
+  --mor-bg:#fff8ef;--mor-b:#f5ddb5;--mor-h:#7a4f00;--mor-i:#c07a00;--mor-dot:#d4930f;
+  --sh-sm:0 1px 3px rgba(0,0,0,.07);--sh-md:0 4px 14px rgba(0,0,0,.09);
+  --header-h:56px;--sidebar-w:280px;
+}
+[data-theme="dark"]{
+  --bg:#141311;--surface:#1b1a17;--surface2:#201f1c;--surface-off:#252320;
+  --border:#3a3835;--divider:#2d2c29;
+  --text:#cccac5;--text-m:#7a7975;--text-f:#55534f;--text-inv:#1b1a17;
+  --pri:#4fa4a9;--pri-h:#6bbfc3;--pri-a:#87cfd2;--pri-hl:#2a3e3f;--pri-pale:#1c2f30;
+  --moa-bg:#1a1f30;--moa-b:#2e3a5c;--moa-h:#a0b4f0;--moa-i:#8ca0e0;
+  --mor-bg:#221c10;--mor-b:#4a380e;--mor-h:#e0b060;--mor-i:#d4a040;--mor-dot:#c89020;
+  --sh-sm:0 1px 3px rgba(0,0,0,.25);--sh-md:0 4px 14px rgba(0,0,0,.35);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --bg:#141311;--surface:#1b1a17;--surface2:#201f1c;--surface-off:#252320;
+    --border:#3a3835;--divider:#2d2c29;
+    --text:#cccac5;--text-m:#7a7975;--text-f:#55534f;--text-inv:#1b1a17;
+    --pri:#4fa4a9;--pri-h:#6bbfc3;--pri-a:#87cfd2;--pri-hl:#2a3e3f;--pri-pale:#1c2f30;
+    --moa-bg:#1a1f30;--moa-b:#2e3a5c;--moa-h:#a0b4f0;--moa-i:#8ca0e0;
+    --mor-bg:#221c10;--mor-b:#4a380e;--mor-h:#e0b060;--mor-i:#d4a040;--mor-dot:#c89020;
+    --sh-sm:0 1px 3px rgba(0,0,0,.25);--sh-md:0 4px 14px rgba(0,0,0,.35);
+  }
+}
+
+body{font-family:var(--font-body);font-size:var(--text-base);color:var(--text);background:var(--bg);min-height:100dvh;line-height:1.65}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+a,button,[role="button"],input,select{transition:color var(--tr),background var(--tr),border-color var(--tr),box-shadow var(--tr)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:var(--r-sm)}
+::selection{background:color-mix(in oklab,var(--pri) 25%,transparent);color:var(--text)}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.18;font-family:var(--font-display)}
+p,li{text-wrap:pretty;max-width:76ch}
+img{display:block;max-width:100%}
+svg{display:block}
+
+/* ── Header ── */
+.site-header{position:sticky;top:0;z-index:100;height:var(--header-h);background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--sh-sm)}
+.header-inner{max-width:1600px;margin:0 auto;height:100%;padding:0 var(--sp6);display:flex;align-items:center;justify-content:space-between}
+.logo-wrap{display:flex;align-items:center;gap:var(--sp3)}
+.logo-icon{color:var(--pri);flex-shrink:0;width:32px;height:32px}
+.logo-title{font-family:var(--font-display);font-size:var(--text-base);color:var(--text);line-height:1.1}
+.logo-sub{font-size:var(--text-xs);color:var(--text-m);margin-top:1px}
+.theme-btn{width:34px;height:34px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;color:var(--text-m);background:var(--surface-off);border:1px solid var(--border);flex-shrink:0}
+.theme-btn:hover{color:var(--pri);border-color:var(--pri-hl)}
+
+/* ── Layout ── */
+.main-layout{display:flex;max-width:1600px;margin:0 auto;min-height:calc(100dvh - var(--header-h))}
+
+/* ── Sidebar ─────────────────────────────────
+   Fixed height = viewport minus header.
+   Internal: search (fixed) + filter (fixed) + drug list (fills rest, scrolls).
+   ─────────────────────────────────────────── */
+.sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  /* Stick to top below header, full height */
+  height:calc(100dvh - var(--header-h));
+  position:sticky;
+  top:var(--header-h);
+  /* column flex so drug list can flex-grow */
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Top controls: search + filter — fixed height, never scrolls */
+.sidebar-controls{
+  flex-shrink:0;
+  padding:var(--sp3) var(--sp3) var(--sp2);
+  border-bottom:1px solid var(--divider);
+  display:flex;
+  flex-direction:column;
+  gap:var(--sp2);
+}
+
+/* Search */
+.search-wrap{position:relative}
+.search-icon{position:absolute;left:var(--sp3);top:50%;transform:translateY(-50%);color:var(--text-f);pointer-events:none;width:14px;height:14px;flex-shrink:0}
+.search-input{
+  width:100%;
+  padding:var(--sp2) var(--sp8) var(--sp2) calc(var(--sp3) + 18px);
+  background:var(--surface-off);
+  border:1px solid var(--border);
+  border-radius:var(--r-full);
+  font-family:var(--font-body);
+  font-size:var(--text-sm);
+  color:var(--text);
+  outline:none;
+  height:34px;
+}
+.search-input:focus{border-color:var(--pri);background:var(--surface2);box-shadow:0 0 0 3px var(--pri-pale)}
+.search-input::placeholder{color:var(--text-f)}
+.search-clear{position:absolute;right:var(--sp3);top:50%;transform:translateY(-50%);color:var(--text-f);display:flex;align-items:center;padding:2px}
+.search-clear:hover{color:var(--pri)}
+
+/* Class filter — single <select> row */
+.filter-row{display:flex;align-items:center;gap:var(--sp2)}
+.filter-label{font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-f);white-space:nowrap;flex-shrink:0}
+.class-select{
+  flex:1;
+  font-family:var(--font-body);
+  font-size:var(--text-xs);
+  color:var(--text);
+  background:var(--surface-off);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  padding:var(--sp1) var(--sp2);
+  height:28px;
+  outline:none;
+  cursor:pointer;
+  appearance:auto;
+}
+.class-select:focus{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri-pale)}
+
+/* Drug list — flex-grow fills ALL remaining sidebar height */
+.drug-list-wrap{
+  flex:1;           /* fills remaining height */
+  overflow-y:auto;  /* scrolls independently */
+  overflow-x:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border) transparent;
+}
+.drug-list-wrap::-webkit-scrollbar{width:4px}
+.drug-list-wrap::-webkit-scrollbar-track{background:transparent}
+.drug-list-wrap::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.drug-list{padding:var(--sp2) var(--sp2) var(--sp4)}
+
+.group-label{font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-f);padding:var(--sp3) var(--sp3) var(--sp1);display:flex;align-items:center;gap:var(--sp2)}
+.group-count{font-weight:400;opacity:.7}
+
+.drug-item{
+  display:flex;align-items:center;gap:var(--sp2);
+  padding:5px var(--sp3);
+  border-radius:var(--r-md);
+  cursor:pointer;width:100%;text-align:left;
+  color:var(--text-m);
+  font-size:var(--text-sm);
+  line-height:1.3;
+  background:transparent;border:none;
+  transition:background var(--tr),color var(--tr);
+}
+.drug-item::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background var(--tr);margin-top:1px}
+.drug-item:hover{background:var(--surface-off);color:var(--text)}
+.drug-item:hover::before,.drug-item.active::before{background:var(--pri)}
+.drug-item.active{background:var(--pri-pale);color:var(--pri)}
+.drug-item-name{flex:1}
+
+.no-results{padding:var(--sp8) var(--sp4);text-align:center;color:var(--text-f);font-size:var(--text-sm)}
+
+/* Stats */
+.stats-bar{flex-shrink:0;padding:var(--sp2) var(--sp4);border-top:1px solid var(--divider);font-size:var(--text-xs);color:var(--text-f);text-align:center}
+
+/* ── Content ── */
+.content-area{flex:1;overflow-y:auto;padding:var(--sp8) var(--sp8) var(--sp12);min-width:0}
+
+.welcome-state{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:60vh;gap:var(--sp4)}
+.welcome-icon{color:var(--pri);opacity:.45;width:60px;height:60px;flex-shrink:0}
+.welcome-icon svg{width:60px;height:60px}
+.welcome-heading{font-family:var(--font-display);font-size:var(--text-xl);color:var(--text);font-weight:400}
+.welcome-sub{color:var(--text-m);font-size:var(--text-base);max-width:40ch}
+.welcome-sub strong{color:var(--text)}
+.welcome-hint{color:var(--text-f);font-size:var(--text-sm)}
+
+/* Drug detail */
+.drug-detail{max-width:880px}
+.drug-detail-header{margin-bottom:var(--sp6);padding-bottom:var(--sp5);border-bottom:1px solid var(--divider)}
+.detail-badge{display:inline-block;padding:3px var(--sp3);border-radius:var(--r-full);background:var(--pri-pale);color:var(--pri);font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--sp2)}
+.detail-name{font-family:var(--font-display);font-size:var(--text-xl);font-weight:400;color:var(--text);line-height:1.15;margin-bottom:var(--sp2)}
+.detail-sub{color:var(--text-m);font-size:var(--text-sm)}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp5);margin-bottom:var(--sp5)}
+@media(max-width:700px){.detail-grid{grid-template-columns:1fr}}
+
+.detail-card{border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)}
+.moa-card{border-color:var(--moa-b);background:var(--moa-bg)}
+.mor-card{border-color:var(--mor-b);background:var(--mor-bg)}
+.card-header{display:flex;align-items:center;gap:var(--sp3);padding:var(--sp3) var(--sp5);border-bottom:1px solid}
+.moa-card .card-header{border-color:var(--moa-b)}
+.mor-card .card-header{border-color:var(--mor-b)}
+.card-icon{width:32px;height:32px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-icon svg{width:16px;height:16px;flex-shrink:0}
+.moa-icon{background:color-mix(in oklab,var(--moa-i) 14%,transparent);color:var(--moa-i)}
+.mor-icon{background:color-mix(in oklab,var(--mor-i) 14%,transparent);color:var(--mor-i)}
+.card-title{font-family:var(--font-body);font-weight:600;font-size:var(--text-sm)}
+.moa-card .card-title{color:var(--moa-h)}
+.mor-card .card-title{color:var(--mor-h)}
+.card-body{padding:var(--sp4) var(--sp5);font-size:var(--text-sm);line-height:1.78;color:var(--text)}
+.mor-list{list-style:none;padding:var(--sp3) var(--sp5);display:flex;flex-direction:column;gap:var(--sp3)}
+.mor-list li{display:flex;gap:var(--sp3);font-size:var(--text-sm);line-height:1.6;color:var(--text)}
+.mor-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--mor-dot);margin-top:.55em;flex-shrink:0}
+
+.meta-row{display:flex;flex-direction:column;gap:var(--sp3)}
+.meta-chip{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp3) var(--sp5);box-shadow:var(--sh-sm)}
+.meta-label{display:block;font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-f);margin-bottom:var(--sp2)}
+.meta-val{font-size:var(--text-sm);color:var(--text);line-height:1.65}
+
+/* ── Mobile ── */
+@media(max-width:768px){
+  :root{--sidebar-w:100%}
+  .main-layout{flex-direction:column}
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:static;
+    border-right:none;
+    border-bottom:1px solid var(--border);
+    /* On mobile, let sidebar be tall enough to show controls + some drugs */
+    max-height:55vh;
+  }
+  .content-area{padding:var(--sp5) var(--sp4) var(--sp12)}
+}
+@media(max-width:480px){
+  .detail-name{font-size:clamp(1.4rem,5vw,1.9rem)}
+  .content-area{padding:var(--sp4) var(--sp3) var(--sp10)}
+  .card-body,.mor-list{padding:var(--sp3) var(--sp4)}
+}
+
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="6" fill="currentColor" opacity="0.18"/>
+        <path d="M20 4 Q28 14 20 20 Q12 26 20 36" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M4 20 Q14 12 20 20 Q26 28 36 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div>
+        <div class="logo-title">Antimicrobial Reference</div>
+        <div class="logo-sub">Mechanisms of Action &amp; Resistance</div>
+      </div>
+    </div>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="main-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Fixed top controls (search + class filter) -->
+    <div class="sidebar-controls">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search drug or class…" autocomplete="off" spellcheck="false" />
+        <button class="search-clear" id="clearSearch" aria-label="Clear" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="12" height="12"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Class</span>
+        <select id="classSelect" class="class-select" aria-label="Filter by antibiotic class"></select>
+      </div>
+    </div>
+
+    <!-- Scrollable drug list — fills all remaining sidebar height -->
+    <div class="drug-list-wrap">
+      <nav class="drug-list" id="drugList" aria-label="Drug list"></nav>
+    </div>
+
+    <div class="stats-bar" id="statsBar"></div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content-area" id="contentArea">
+
+    <div class="welcome-state" id="welcomeState">
+      <div class="welcome-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="60" height="60" style="width:60px;height:60px">
+          <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2.5" opacity="0.3"/>
+          <circle cx="32" cy="32" r="10" fill="currentColor" opacity="0.12"/>
+          <path d="M32 6 Q44 22 32 32 Q20 42 32 58" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+          <path d="M6 32 Q22 20 32 32 Q42 44 58 32" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+      <h1 class="welcome-heading">Select a drug to begin</h1>
+      <p class="welcome-sub">Choose from <strong id="totalCount"></strong> antimicrobial agents across antibiotics, antifungals, antivirals, and antiparasitics.</p>
+      <p class="welcome-hint">Use the search bar or class filter to navigate.</p>
+    </div>
+
+    <article class="drug-detail" id="drugDetail" style="display:none">
+      <div class="drug-detail-header">
+        <span class="detail-badge" id="detailClass"></span>
+        <h1 class="detail-name" id="detailName"></h1>
+        <div class="detail-sub" id="detailSub"></div>
+      </div>
+
+      <div class="detail-grid">
+        <section class="detail-card moa-card">
+          <div class="card-header">
+            <div class="card-icon moa-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="width:16px;height:16px"><path d="M9 3H5a2 2 0 0 0-2 2v4"/><path d="M15 3h4a2 2 0 0 1 2 2v4"/><path d="M3 15v4a2 2 0 0 0 2 2h4"/><path d="M21 15v4a2 2 0 0 1-2 2h-4"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <h2 class="card-title">Mechanism of Action</h2>
+          </div>
+          <p class="card-body" id="detailMoa"></p>
+        </section>
+
+        <section class="detail-card mor-card">
+          <div class="card-header">
+            <div class="card-icon mor-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="width:16px;height:16px"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <h2 class="card-title">Mechanisms of Resistance</h2>
+          </div>
+          <ul class="mor-list" id="detailMor"></ul>
+        </section>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-chip">
+          <span class="meta-label">Spectrum</span>
+          <span class="meta-val" id="detailSpectrum"></span>
+        </div>
+        <div class="meta-chip" id="notesWrap">
+          <span class="meta-label">Clinical notes</span>
+          <span class="meta-val" id="detailNotes"></span>
+        </div>
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<script>
+const DRUGS = [
+  // ─── BETA-LACTAMS: PENICILLINS ───
+  {
+    id: "penicillin",
+    name: "Penicillin G / Penicillin V",
+    class: "Beta-lactams",
+    subclass: "Penicillins",
+    moa: "Inhibits bacterial cell wall synthesis by irreversibly binding to penicillin-binding proteins (PBPs), preventing cross-linking of peptidoglycan chains (transpeptidation). Bactericidal; activity is time-dependent. Effective primarily against gram-positive organisms and spirochaetes.",
+    mor: [
+      "Beta-lactamase production — enzymes that hydrolyse the beta-lactam ring (most common mechanism)",
+      "Altered PBPs (e.g. PBP2a in MRSA, encoded by mecA/mecC gene) — reduced affinity for penicillin",
+      "Reduced outer membrane permeability (porin loss in gram-negatives)",
+      "Efflux pumps expelling drug before it reaches PBPs"
+    ],
+    spectrum: "Gram-positives (Streptococcus, Enterococcus), Neisseria, Treponema pallidum, anaerobes",
+    notes: "Narrow spectrum. Penicillin G = parenteral; Penicillin V = oral."
+  },
+  {
+    id: "amoxicillin",
+    name: "Amoxicillin",
+    class: "Beta-lactams",
+    subclass: "Aminopenicillins",
+    moa: "Binds PBPs, inhibiting peptidoglycan transpeptidation → cell lysis. Broader than penicillin G due to better penetration of gram-negative outer membrane. Oral bioavailability superior to ampicillin.",
+    mor: [
+      "Beta-lactamase hydrolysis (TEM-1, SHV-1 in gram-negatives; PC1 staphylococcal penicillinase)",
+      "Altered PBPs (PBP2b mutations in Streptococcus pneumoniae)",
+      "Reduced outer membrane permeability (OprD loss)",
+      "Efflux pumps (AcrAB-TolC in Enterobacterales)"
+    ],
+    spectrum: "Extended gram-positive + H. influenzae, E. coli, Proteus mirabilis",
+    notes: "Drug of choice for mild community infections; used in triple therapy for H. pylori."
+  },
+  {
+    id: "coamoxiclav",
+    name: "Co-amoxiclav (Amoxicillin-Clavulanate)",
+    class: "Beta-lactams",
+    subclass: "Beta-lactam / Beta-lactamase inhibitor combinations",
+    moa: "Amoxicillin inhibits PBPs (cell wall synthesis). Clavulanate is a 'suicide' beta-lactamase inhibitor — it binds irreversibly to serine beta-lactamases (class A ESBLs, TEM, SHV, CTX-M), protecting amoxicillin from hydrolysis. Minimal intrinsic antibacterial activity of clavulanate alone.",
+    mor: [
+      "Overexpression/hyperproduction of beta-lactamases that overwhelm inhibition",
+      "Metallo-beta-lactamases (NDM, VIM, IMP) not inhibited by clavulanate",
+      "OXA-type carbapenemases (class D) have reduced sensitivity to inhibition",
+      "PBP mutations (PBP2b/2x in Streptococcus pneumoniae)",
+      "Efflux pump upregulation reducing intracellular drug concentrations"
+    ],
+    spectrum: "Broad: gram-positives, gram-negatives including ESBL-producing strains at high inoculum variability; anaerobes",
+    notes: "First-line for animal/human bites, sinusitis, UTI (where appropriate), aspiration pneumonia."
+  },
+  {
+    id: "pip-taz",
+    name: "Piperacillin-Tazobactam",
+    class: "Beta-lactams",
+    subclass: "Beta-lactam / Beta-lactamase inhibitor combinations",
+    moa: "Piperacillin (ureidopenicillin) binds PBPs with excellent affinity for Pseudomonas aeruginosa PBPs. Tazobactam inhibits class A beta-lactamases (TEM, SHV, CTX-M) and some class C (AmpC) beta-lactamases. Extended-infusion (3–4 h) maximises time-dependent pharmacodynamics.",
+    mor: [
+      "AmpC beta-lactamase hyperproduction (OprD loss + AmpC in Pseudomonas)",
+      "Metallo-beta-lactamases (NDM, VIM, IMP) — not inhibited by tazobactam",
+      "OXA-type carbapenemases",
+      "MexAB-OprM efflux system in Pseudomonas aeruginosa",
+      "Porin mutations (OprD deletion) in Pseudomonas"
+    ],
+    spectrum: "Broad spectrum including Pseudomonas, Enterobacterales, anaerobes, gram-positives",
+    notes: "Workhorse for hospital-acquired/healthcare-associated infections. EAGLE effect — inoculum effect with ESBL producers."
+  },
+  {
+    id: "flucloxacillin",
+    name: "Flucloxacillin",
+    class: "Beta-lactams",
+    subclass: "Isoxazolyl penicillins (Anti-staphylococcal penicillins)",
+    moa: "Binds PBPs. The isoxazolyl side chain provides steric protection against staphylococcal beta-lactamase hydrolysis, making it resistant to PC1 enzyme. High affinity for Staphylococcus aureus PBP2. Must be taken fasting (food reduces absorption 50%).",
+    mor: [
+      "mecA/mecC-encoded PBP2a — low affinity for all beta-lactams (MRSA mechanism)",
+      "mecB gene (Macrococcus caseolyticus origin) emerging in some MRSA lineages",
+      "Borderline resistance: hyperproduction of PC1 beta-lactamase in BORSA (rare)"
+    ],
+    spectrum: "Narrow: MSSA, Streptococcus pyogenes",
+    notes: "Drug of choice for MSSA infections including endocarditis, osteomyelitis, Staph bacteraemia. IV preferred for serious infections."
+  },
+  {
+    id: "temocillin",
+    name: "Temocillin",
+    class: "Beta-lactams",
+    subclass: "6-alpha-methoxypenicillins",
+    moa: "6-alpha-methoxy group provides stability against most beta-lactamases including ESBL, AmpC, and some OXA-type enzymes. Binds PBP3 selectively (explains absence of Pseudomonas activity). Intrinsically resistant to hydrolysis by class A and class C beta-lactamases.",
+    mor: [
+      "Metallo-beta-lactamases (NDM, VIM, IMP) — hydrolyse temocillin",
+      "OXA-48-like carbapenemases can hydrolyse temocillin to varying degrees",
+      "Porin mutations contributing to reduced uptake",
+      "Does NOT work against non-Enterobacterales gram-negatives or gram-positives"
+    ],
+    spectrum: "Enterobacterales only (including ESBL/AmpC producers); not Pseudomonas or Acinetobacter",
+    notes: "UK drug. Useful for ESBL UTI, step-down therapy. Spares broader-spectrum carbapenems."
+  },
+  {
+    id: "pivmecillinam",
+    name: "Pivmecillinam (Mecillinam prodrug)",
+    class: "Beta-lactams",
+    subclass: "Amidinopenicillins",
+    moa: "Uniquely targets PBP2 specifically (not PBP1/3 like most beta-lactams). PBP2 disruption causes spheroplast formation → osmotic lysis. Prodrug pivmecillinam is hydrolysed to mecillinam in the intestinal wall. Good activity against gram-negative rods but NOT gram-positives.",
+    mor: [
+      "PBP2 mutations reducing affinity (less common than with other beta-lactams)",
+      "Beta-lactamase hydrolysis (less susceptible than ampicillin; CTX-M ESBLs can hydrolyse)",
+      "Intrinsic resistance: Pseudomonas, Enterococcus, all gram-positives (no target PBP2)",
+      "OXA-1 overexpression reducing susceptibility"
+    ],
+    spectrum: "Gram-negative Enterobacterales; UNKOWN activity against Pseudomonas",
+    notes: "NICE-approved oral option for uncomplicated UTI; low risk of selecting resistance in E. coli; avoids disrupting gut flora."
+  },
+
+  // ─── CEPHALOSPORINS ───
+  {
+    id: "cefalexin",
+    name: "Cefalexin (Cephalexin)",
+    class: "Beta-lactams",
+    subclass: "1st generation cephalosporins",
+    moa: "Binds PBPs (particularly PBP1A, PBP1B), inhibiting transpeptidation and transglycosylation steps in peptidoglycan synthesis. 1st generation: excellent gram-positive activity, limited gram-negative coverage.",
+    mor: [
+      "Beta-lactamase hydrolysis (gram-negative chromosomal AmpC, class A enzymes)",
+      "Altered PBPs (PBP2a in MRSA)",
+      "Outer membrane permeability reduction",
+      "Intrinsic resistance: Enterococcus, MRSA, gram-negatives with AmpC"
+    ],
+    spectrum: "Gram-positives (MSSA, Streptococcus); limited gram-negatives (E. coli, Proteus, Klebsiella)",
+    notes: "Oral agent; useful for skin/soft tissue infections, UTI, step-down therapy."
+  },
+  {
+    id: "cefazolin",
+    name: "Cefazolin",
+    class: "Beta-lactams",
+    subclass: "1st generation cephalosporins",
+    moa: "PBP-binding with good anti-staphylococcal activity. Reaches high serum concentrations after IV dosing. More stable than cefalexin to staphylococcal beta-lactamase. Used IV.",
+    mor: [
+      "Inoculum effect (high bacterial density overwhelms cefazolin stability against PC1 beta-lactamase)",
+      "PBP2a-mediated resistance (MRSA)",
+      "Beta-lactamase hyperproduction in BORSA"
+    ],
+    spectrum: "MSSA (excellent), Streptococcus, E. coli, Klebsiella, Proteus mirabilis",
+    notes: "Preferred over flucloxacillin in several countries (AUS, USA) for MSSA bacteraemia. Surgical prophylaxis standard."
+  },
+  {
+    id: "2nd-gen-ceph",
+    name: "2nd Generation Cephalosporins (Cefuroxime, Cefoxitin, Cefaclor)",
+    class: "Beta-lactams",
+    subclass: "2nd generation cephalosporins",
+    moa: "Binds PBPs with improved stability against gram-negative beta-lactamases compared to 1st generation. Cefoxitin (cephamycin subtype) has a 7-alpha-methoxy group conferring additional beta-lactamase stability and anaerobe coverage.",
+    mor: [
+      "AmpC beta-lactamase induction and derepression (Enterobacter, Citrobacter, Serratia — 'SPACE' organisms)",
+      "ESBL-producing organisms (CTX-M hydrolyses cefuroxime)",
+      "PBP2a (MRSA) — resistant to all cephalosporins except ceftaroline/ceftobiprole",
+      "Porin changes reducing permeability"
+    ],
+    spectrum: "Broader gram-negatives (H. influenzae); cefoxitin adds anaerobes",
+    notes: "Cefoxitin used as MRSA screen surrogate. Cefuroxime for community pneumonia, skin, UTI."
+  },
+  {
+    id: "3rd-gen-ceph",
+    name: "3rd Generation Cephalosporins (Ceftriaxone, Cefotaxime, Ceftazidime)",
+    class: "Beta-lactams",
+    subclass: "3rd generation cephalosporins",
+    moa: "Extended-spectrum activity against gram-negatives by improved penetration through outer membranes and enhanced stability against many class A and B beta-lactamases. Ceftazidime has specific activity against Pseudomonas. Long half-life of ceftriaxone allows once-daily dosing.",
+    mor: [
+      "ESBL production (CTX-M — the dominant mechanism globally for ceftriaxone resistance)",
+      "AmpC derepression/mutation (Enterobacter cloacae complex, Citrobacter)",
+      "Carbapenemases (KPC, NDM, VIM, OXA-48) — also hydrolyse 3rd gen cephalosporins",
+      "OmpF/C porin loss reducing drug uptake",
+      "Efflux pumps (AcrAB-TolC)"
+    ],
+    spectrum: "Enterobacterales, N. gonorrhoeae, N. meningitidis, S. pneumoniae; ceftazidime adds Pseudomonas",
+    notes: "Ceftriaxone: meningitis, severe community infections. Ceftazidime: Pseudomonas. ESBL-positive organisms require escalation to carbapenem."
+  },
+  {
+    id: "cefepime",
+    name: "Cefepime & Cefepime-Enmetazobactam",
+    class: "Beta-lactams",
+    subclass: "4th generation cephalosporins",
+    moa: "Zwitterionic structure allows rapid porin entry. High affinity for PBP3 and PBP1A. Stable against many AmpC beta-lactamases (but not inducible AmpC at high inoculum). Cefepime-enmetazobactam (Exblifep): enmetazobactam inhibits class A ESBLs and some KPC.",
+    mor: [
+      "ESBL production (cefepime partially stable; high inoculum effect),",
+      "KPC carbapenemases hydrolyse cefepime (enmetazobactam component covers some KPC)",
+      "MBLs (NDM, VIM, IMP) — not covered by enmetazobactam",
+      "Efflux pumps in Pseudomonas (MexAB-OprM)"
+    ],
+    spectrum: "Broad gram-negatives including Pseudomonas, AmpC producers; gram-positives",
+    notes: "4th gen — more stable to AmpC than 3rd gen. Cefepime-enmetazobactam approved for cUTI/AP caused by ESBL-producing Enterobacterales."
+  },
+  {
+    id: "ceftolozane-taz",
+    name: "Ceftolozane-Tazobactam (Zerbaxa)",
+    class: "Beta-lactams",
+    subclass: "Novel cephalosporin / BLI combination",
+    moa: "Ceftolozane has enhanced binding to Pseudomonas PBP3; structural modifications bypass MexAB-OprM efflux. Tazobactam inhibits class A beta-lactamases. Design targets MDR Pseudomonas aeruginosa specifically.",
+    mor: [
+      "OprD deletion combined with AmpC hyperproduction (PDR Pseudomonas)",
+      "Acquired MBLs in Pseudomonas (VIM, NDM) — not covered",
+      "KPC production in Enterobacterales",
+      "Mutations in PBP3 (G328E, A575V, others) — emerging on therapy",
+      "OXA-type carbapenemases"
+    ],
+    spectrum: "MDR Pseudomonas aeruginosa; Enterobacterales (ESBL producers via tazobactam component)",
+    notes: "Not active against Acinetobacter or MBL-producing organisms. For cUAB/HAP/VAP in MDR Pseudomonas."
+  },
+  {
+    id: "ceftaz-avibactam",
+    name: "Ceftazidime-Avibactam (Zavicefta)",
+    class: "Beta-lactams",
+    subclass: "Novel cephalosporin / non-beta-lactam BLI combination",
+    moa: "Ceftazidime provides anti-pseudomonal PBP binding. Avibactam is a diazabicyclooctane (DBO) that inhibits class A (KPC, CTX-M), class C (AmpC), and class D (OXA-48 group) beta-lactamases by reversible covalent binding — NOT hydrolysed unlike tazobactam.",
+    mor: [
+      "MBLs (NDM, VIM, IMP) — avibactam does not inhibit metallo-enzymes",
+      "OXA-23/24/51 carbapenemases in Acinetobacter (partial coverage)",
+      "PBP3 mutations in Pseudomonas reducing ceftazidime affinity",
+      "blaKPC mutations (D179Y, others) reducing avibactam binding",
+      "Efflux pump upregulation"
+    ],
+    spectrum: "KPC-producing Klebsiella/Enterobacterales; OXA-48 producers; Pseudomonas (AmpC-type resistance);",
+    notes: "Key weapon against CPE. NOT active against NDM producers. Combine with aztreonam for MBL organisms."
+  },
+  {
+    id: "cefiderocol",
+    name: "Cefiderocol (Fetcroja)",
+    class: "Beta-lactams",
+    subclass: "Siderophore cephalosporins",
+    moa: "Unique siderophore-conjugated cephalosporin: chelates iron and hijacks the bacterial iron-uptake system (catecholate siderophore transporters) to actively transport the drug into the periplasm — overcoming porin loss and efflux. Once inside, inhibits PBP3 (similar to ceftazidime). Stable against ALL known beta-lactamases including MBLs.",
+    mor: [
+      "Mutations in iron-uptake transport genes (pirA/B, OM ferrisiderophore receptors)",
+      "Upregulation of efflux pumps that expel drug before it reaches PBPs",
+      "Very rare — limited published resistance in clinical use to date",
+      "Siderophore receptor mutations reducing uptake"
+    ],
+    spectrum: "All gram-negatives including carbapenem-resistant Acinetobacter (CRAB), NDM-producers, Stenotrophomonas",
+    notes: "Last-resort agent for XDR/PDR gram-negatives. Active in vitro against NDM — does NOT require BLI. Used for CR-Acinetobacter and difficult gram-negatives."
+  },
+
+  // ─── CARBAPENEMS ───
+  {
+    id: "ertapenem",
+    name: "Ertapenem (Invanz)",
+    class: "Beta-lactams",
+    subclass: "Carbapenems",
+    moa: "Carbapenem class: beta-lactam ring fused with a five-membered ring; highly stable against most beta-lactamases due to the 1-beta-methyl group and C-2 side chain. Binds multiple PBPs with high affinity. Ertapenem: once-daily dosing; long half-life. Lacks Pseudomonas/Acinetobacter activity.",
+    mor: [
+      "Carbapenemases: KPC (class A), NDM/VIM/IMP (class B MBLs), OXA-48 (class D) — major resistance mechanism",
+      "Combined mechanism: OprD porin loss + AmpC hyperproduction (Pseudomonas) — though ertapenem lacks Pseudo coverage anyway",
+      "OXA-23/24/51/58 in Acinetobacter",
+      "Porins mutations (OmpK35/36 in Klebsiella) combined with ESBL/AmpC"
+    ],
+    spectrum: "Enterobacterales (including ESBL), anaerobes, gram-positives; NOT Pseudomonas or Acinetobacter",
+    notes: "Ideal for ESBL infections to spare piperacillin-tazobactam/broad carbapenems. Once daily allows outpatient IV therapy."
+  },
+  {
+    id: "meropenem",
+    name: "Meropenem (Meronem)",
+    class: "Beta-lactams",
+    subclass: "Carbapenems",
+    moa: "Broad-spectrum PBP inhibition. The 1-beta-methyl group provides stability against renal dehydropeptidase I (DHP-I), unlike imipenem. Excellent penetration into tissues including CNS. Used as extended infusion (3h) to optimise time-dependent killing for resistant organisms. Meropenem-vaborbactam (Vabomere) adds class A beta-lactamase inhibition.",
+    mor: [
+      "KPC carbapenemase (class A) — most common global mechanism",
+      "MBL production (NDM, VIM, IMP — class B): zinc-dependent, not inhibited by most BLIs",
+      "OXA-48 family carbapenemases (class D): usually low-level hydrolysis but clinically significant",
+      "OXA-23/24/51 in Acinetobacter baumannii — major mechanism in CRAB",
+      "Combination of ESBL/AmpC + porin loss (OmpK35/36 in Klebsiella)"
+    ],
+    spectrum: "Broadest spectrum: all Enterobacterales, Pseudomonas, Acinetobacter, gram-positives, anaerobes",
+    notes: "Workhorse carbapenem for serious gram-negative infections. Gold standard comparator in trials."
+  },
+  {
+    id: "imipenem",
+    name: "Imipenem & Imipenem-Relebactam (Recarbrio)",
+    class: "Beta-lactams",
+    subclass: "Carbapenems",
+    moa: "Imipenem: broadest-spectrum beta-lactam; requires cilastatin co-administration to prevent DHP-I hydrolysis in renal tubules. Relebactam (Recarbrio): DBO BLI that inhibits class A (KPC, CTX-M) and class C (AmpC) — similar spectrum to avibactam. Activity restored against KPC-producing organisms and derepressed AmpC.",
+    mor: [
+      "MBLs (NDM, VIM, IMP — note IMP named after imipenem but is a metallo enzyme) — relebactam cannot inhibit",
+      "OXA-type carbapenemases: OXA-48 partially covered by relebactam; OXA-23/24 in Acinetobacter not covered",
+      "OprD loss in Pseudomonas (primary mechanism of imipenem resistance in Pseudo without acquired carbapenemase)",
+      "MexAB-OprM and MexCD-OprJ efflux in Pseudomonas"
+    ],
+    spectrum: "Recarbrio: KPC-producing Enterobacterales, MDR Pseudomonas (AmpC/OprD combinations)",
+    notes: "Epilepsy risk with imipenem (lowers seizure threshold). Recarbrio specifically indicated for Pseudomonas with limited options."
+  },
+  {
+    id: "aztreonam",
+    name: "Aztreonam (Cayston, Azactam)",
+    class: "Beta-lactams",
+    subclass: "Monobactams",
+    moa: "Only commercially available monobactam. Monocyclic beta-lactam ring; high specificity for gram-negative PBP3 (fibrin-forming transpeptidase). No activity against gram-positives or anaerobes. Stable against metallo-beta-lactamases (MBLs) because MBLs require the bicyclic ring for efficient hydrolysis.",
+    mor: [
+      "ESBL production (CTX-M, TEM, SHV) — hydrolyse aztreonam readily",
+      "AmpC derepression — conferring resistance",
+      "Serine carbapenemases (KPC, OXA-48) hydrolyse aztreonam",
+      "NOT hydrolysed by MBLs (NDM, VIM, IMP) — key clinical use: combine aztreonam + avibactam for NDM-producers",
+      "Efflux pump upregulation"
+    ],
+    spectrum: "Gram-negatives only (Enterobacterales, Pseudomonas, H. influenzae)",
+    notes: "Safe in penicillin allergy (structurally distinct, though cross-reaction with ceftazidime possible). Aztreonam-avibactam in development for NDM."
+  },
+
+  // ─── MACROLIDES ───
+  {
+    id: "macrolides",
+    name: "Macrolides (Erythromycin, Clarithromycin, Azithromycin)",
+    class: "Macrolides",
+    subclass: "Macrolides",
+    moa: "Bind reversibly to the 50S ribosomal subunit at the 23S rRNA (peptide exit tunnel — domain V). Block translocation of the growing peptide chain, preventing elongation. Bacteriostatic (bactericidal at high concentrations against specific organisms). Azithromycin has unique intracellular concentration — concentrates in macrophages and phagocytes.",
+    mor: [
+      "erm genes (erythromycin ribosome methylase) — methylation of 23S rRNA adenine residue A2058 → cross-resistance to macrolides, lincosamides, streptogramins (MLSB resistance)",
+      "mef genes (macrolide efflux) — M phenotype (macrolide-only resistance, not clindamycin)",
+      "23S rRNA point mutations (A2058G, A2059G) — in Mycoplasma, H. pylori",
+      "Ribosomal protein mutations (L4, L22 proteins)"
+    ],
+    spectrum: "Gram-positives, atypicals (Mycoplasma, Chlamydia, Legionella), H. pylori, MAC",
+    notes: "Azithromycin Z-pack. Clarithromycin for H. pylori eradication, MAC prophylaxis. QT prolongation risk."
+  },
+
+  // ─── LINCOSAMIDES ───
+  {
+    id: "clindamycin",
+    name: "Clindamycin",
+    class: "Lincosamides",
+    subclass: "Lincosamides",
+    moa: "Binds 50S ribosomal subunit at the 23S rRNA peptidyl transferase centre (overlapping but distinct binding site from macrolides). Inhibits peptide bond formation/elongation. Bacteriostatic. Excellent tissue penetration including bone. Active against anaerobes and gram-positives.",
+    mor: [
+      "erm genes (MLSB resistance) — inducible (iMLS) or constitutive (cMLS) expression. D-test detects inducible erm in MRSA/MSSA",
+      "lnu genes (lincosamide nucleotidyltransferases) — transfer of nucleotide to hydroxyl group",
+      "cfr gene (methylates 23S rRNA at A2503) — cross-resistance to PhLOPSA group",
+      "23S rRNA mutations"
+    ],
+    spectrum: "Gram-positives (Staphylococcus, Streptococcus, not Enterococcus), anaerobes (Bacteroides)",
+    notes: "D-test mandatory before use in Staph infections. Used for MRSA skin infections, Toxoplasma, PCP (with primaquine), bacterial vaginosis."
+  },
+
+  // ─── OXAZOLIDINONES ───
+  {
+    id: "linezolid",
+    name: "Linezolid (Zyvox)",
+    class: "Oxazolidinones",
+    subclass: "Oxazolidinones",
+    moa: "Binds 23S rRNA of the 50S subunit at the peptidyl transferase centre (domain V, overlapping with chloramphenicol binding). Uniquely inhibits formation of the 70S initiation complex (30S-50S ribosome assembly), preventing translation initiation — distinct from other ribosome inhibitors. Bacteriostatic against most organisms.",
+    mor: [
+      "G2576T mutation in 23S rRNA (most common, reduces linezolid binding)",
+      "cfr gene (methyltransferase, acquired on plasmids/transposons) — methylates A2503, broad resistance to PhLOPSA group",
+      "optrA gene (ABC-F ribosome protection protein) — transferable, Enterococcus/Staphylococcus",
+      "poxtA gene — similar ribosome protection, emerging",
+      "L3/L4 ribosomal protein mutations"
+    ],
+    spectrum: "Gram-positives only: MRSA, VRE, drug-resistant Streptococcus pneumoniae, Listeria, Nocardia, some mycobacteria (TB)",
+    notes: "100% oral bioavailability (IV = oral). Serotonin syndrome risk with SSRIs. Myelosuppression with >2 weeks use. Monitor FBC weekly."
+  },
+
+  // ─── TETRACYCLINES ───
+  {
+    id: "tetracyclines",
+    name: "Tetracyclines (Tetracycline, Doxycycline, Minocycline)",
+    class: "Tetracyclines",
+    subclass: "Classic tetracyclines",
+    moa: "Reversibly bind 16S rRNA of the 30S ribosomal subunit. Block aminoacyl-tRNA from binding the acceptor site (A site) of the ribosome, preventing addition of new amino acids to the peptide chain. Bacteriostatic. Doxycycline: lipophilic, better tissue penetration; once/twice daily.",
+    mor: [
+      "tet(M), tet(O), tet(S) — ribosomal protection proteins (RPPs): GTPases that dislodge tetracycline from the ribosome",
+      "tet(A), tet(B), tet(C) etc. — efflux pumps (MFS family), export drug from cell",
+      "tet(X) and tet(X3/X4) — flavoprotein monooxygenase (enzymatic inactivation); tet(X4) inactivates tigecycline",
+      "Reduced outer membrane permeability (porins)"
+    ],
+    spectrum: "Broad: Rickettsia, Chlamydia, Mycoplasma, Borrelia, Brucella, MRSA (doxy/mino), Vibrio cholerae",
+    notes: "Contraindicated in pregnancy (<8 weeks), children <8 years (tooth staining). Doxycycline: malaria prophylaxis, LRTI, STIs, acne, MRSA (oral step-down)."
+  },
+  {
+    id: "tigecycline",
+    name: "Tigecycline (Tygacil)",
+    class: "Tetracyclines",
+    subclass: "Glycylcyclines",
+    moa: "Glycylcycline derivative of minocycline. The N,N-dimethylglycylamido substituent at position 9 provides enhanced 30S ribosomal binding (5× higher affinity than tetracycline) that overcomes efflux pump and ribosomal protection mechanisms. Bacteriostatic. Low serum concentrations — poor for bacteraemia.",
+    mor: [
+      "tet(X3/X4) — flavoprotein enzymatic inactivation (emerging, plasmid-mediated, China)",
+      "RND efflux pumps (AdeABC in Acinetobacter, MexXY in Pseudomonas) — overexpression reduces susceptibility",
+      "trm gene mutations (ribosomal methylation) — emerging",
+      "Intrinsic resistance: Pseudomonas aeruginosa (MexXY-OprM efflux); Proteus, Morganella, Providencia"
+    ],
+    spectrum: "Broad: MRSA, VRE, CRE (Klebsiella, E. coli), Acinetobacter, anaerobes; NOT Pseudomonas",
+    notes: "High mortality warning in bacteraemia/ventilator-associated pneumonia. Best used for cIAI, cSSSI, CAP. Often used in combination for CRE."
+  },
+
+  // ─── FLUOROQUINOLONES ───
+  {
+    id: "quinolones",
+    name: "Quinolones (Ciprofloxacin, Levofloxacin, Moxifloxacin)",
+    class: "Fluoroquinolones",
+    subclass: "Fluoroquinolones",
+    moa: "Inhibit bacterial type II topoisomerases: DNA gyrase (GyrA/GyrB subunits — primarily for gram-negatives) and topoisomerase IV (ParC/ParE subunits — primarily for gram-positives). Form a stable drug-enzyme-DNA ternary complex that blocks DNA relaxation and replication. Bactericidal; concentration-dependent killing.",
+    mor: [
+      "Chromosomal GyrA/ParC mutations (GyrA S83L/D87N, ParC S80I — most common, high-level resistance)",
+      "PMQR (plasmid-mediated quinolone resistance): qnr genes (Qnr proteins protect topoisomerases), aac(6')-Ib-cr (aminoglycoside acetyltransferase variant acetylates ciprofloxacin), efflux genes (qepA, oqxAB)",
+      "Efflux pump overexpression (AcrAB-TolC, MexAB-OprM, NorA in Staph)",
+      "Reduced outer membrane permeability (OmpF loss)"
+    ],
+    spectrum: "Ciprofloxacin: Enterobacterales, Pseudomonas; Levofloxacin: respiratory + gram-negatives; Moxifloxacin: anaerobes, atypicals, TB (add-on)",
+    notes: "Tendinopathy/rupture risk (esp. Achilles). Avoid in pregnancy. Moxifloxacin poor urinary excretion — not for UTI. QT prolongation."
+  },
+
+  // ─── NOVEL TOPOISOMERASE INHIBITORS ───
+  {
+    id: "gepotidacin",
+    name: "Gepotidacin (Triazaacenaphthylene) — Blujepa",
+    class: "Triazaacenaphthylenes",
+    subclass: "Novel topoisomerase inhibitors",
+    moa: "First-in-class triazaacenaphthylene. Targets bacterial DNA gyrase and topoisomerase IV but binds at a distinct site from fluoroquinolones (GyrB subunit / 'NBTI site'). Traps the DNA-enzyme complex via a non-cleavage complex — inhibits ATP hydrolysis by GyrB. Cross-resistance with fluoroquinolones is minimal due to different binding.",
+    mor: [
+      "GyrB mutations at the binding site (D426N, K447E — differ from fluoroquinolone resistance mutations)",
+      "ParE mutations (topoisomerase IV equivalent site)",
+      "MFS efflux pump upregulation",
+      "Resistant to classical fluoroquinolone resistance mechanisms (novel binding site)"
+    ],
+    spectrum: "E. coli (including fluoroquinolone-resistant), S. saprophyticus — specifically approved for uncomplicated UTI in women",
+    notes: "FDA-approved April 2024. First new oral antibiotic for UTI in 20+ years. Activity against fluoroquinolone-resistant E. coli."
+  },
+
+  // ─── GLYCOPEPTIDES ───
+  {
+    id: "glycopeptides",
+    name: "Glycopeptides (Vancomycin, Teicoplanin)",
+    class: "Glycopeptides",
+    subclass: "Glycopeptides",
+    moa: "Large glycopeptide molecules bind D-Ala-D-Ala terminus of lipid II (peptidoglycan precursor) via 5 hydrogen bonds. This steric blockade prevents transglycosylation and transpeptidation — cell wall synthesis inhibition. Too large to penetrate gram-negative outer membrane. Bactericidal against most gram-positives.",
+    mor: [
+      "vanA gene cluster (VanA phenotype): replaces D-Ala-D-Ala with D-Ala-D-Lac — removes one key H-bond, reduces binding 1000×. High-level vancomycin + teicoplanin resistance. Transferable via transposon Tn1546.",
+      "vanB gene cluster (VanB phenotype): replaces D-Ala-D-Ala with D-Ala-D-Lac only in presence of vancomycin — teicoplanin retains activity. Transferable.",
+      "vanC (intrinsic, VRE E. gallinarum/casseliflavus): D-Ala-D-Ser — low-level, non-transferable",
+      "vanD, vanE, vanG, vanL, vanM, vanN — less common van gene clusters",
+      "Thickened cell wall (VISA — vancomycin-intermediate S. aureus): vancomycin sequestered by excess D-Ala-D-Ala termini in extra peptidoglycan",
+      "VRSA: acquisition of vanA from VRE enterococcus by S. aureus"
+    ],
+    spectrum: "Gram-positives only: MRSA, VRE (variable), C. difficile (oral vancomycin — local effect), Enterococcus",
+    notes: "Therapeutic drug monitoring (TDM) essential: AUC24/MIC 400–600 target. Teicoplanin has longer half-life, less ototoxicity. Red man syndrome — infusion rate-related histamine release."
+  },
+
+  // ─── AMINOGLYCOSIDES ───
+  {
+    id: "aminoglycosides",
+    name: "Aminoglycosides (Gentamicin, Amikacin, Tobramycin, Streptomycin)",
+    class: "Aminoglycosides",
+    subclass: "Aminoglycosides",
+    moa: "Polycationic molecules. Step 1: concentration-dependent electrostatic binding to outer membrane phospholipids → disrupt membrane. Step 2: energy-dependent phase I (EDP-I): low-level uptake into cytoplasm. Step 3: bind 16S rRNA of 30S ribosomal subunit at A-site (decoding site), causing misreading of mRNA → mistranslated/truncated proteins → aberrant protein insertion into membrane → increased membrane permeability → further drug uptake (EDP-II) → irreversible damage. Bactericidal. Concentration-dependent.",
+    mor: [
+      "Aminoglycoside-modifying enzymes (AMEs) — most common: acetyltransferases (AAC), phosphotransferases (APH), nucleotidyltransferases (ANT/AAD) — modify hydroxyl/amino groups preventing 16S rRNA binding",
+      "16S rRNA methyltransferases (armA, rmt genes) — methylate G1405/A1408 in 16S rRNA — pan-aminoglycoside resistance; plasmid-mediated",
+      "Efflux pumps (AcrAD-TolC, MexXY-OprM in Pseudomonas)",
+      "Reduced outer membrane uptake / altered charge",
+      "Intrinsic resistance: anaerobes (no electron transport chain → no EDP-I)"
+    ],
+    spectrum: "Gram-negatives (including Pseudomonas); synergistic with beta-lactams/glycopeptides for Enterococcus, Staph endocarditis",
+    notes: "Ototoxicity (vestibular + cochlear) and nephrotoxicity — monitor TDM. Once-daily dosing (Hartford nomogram) for most indications. Synergistic dosing for endocarditis (low dose, 8-hourly)."
+  },
+
+  // ─── DIAMINOPYRIMIDINES ───
+  {
+    id: "trimethoprim",
+    name: "Trimethoprim & Co-trimoxazole (TMP-SMX)",
+    class: "Diaminopyrimidines / Sulfonamides",
+    subclass: "Diaminopyrimidines",
+    moa: "Sequential folate pathway inhibition. Sulfonamide (SMX): structural analogue of PABA — competitive inhibitor of dihydropteroate synthase (DHPS), blocking conversion of PABA → dihydropteroate. Trimethoprim (TMP): potent competitive inhibitor of dihydrofolate reductase (DHFR) — blocks conversion of DHF → THF. Together: synergistic, bactericidal block of folate synthesis → impaired nucleotide synthesis → DNA synthesis arrest.",
+    mor: [
+      "dfr genes (dfrA class) — acquired DHFR variants with reduced trimethoprim affinity; plasmid/integron-mediated (dfrA1, dfrA14, dfrA17 most common in gram-negatives)",
+      "sul1, sul2, sul3 genes — alternative DHPS variants unaffected by sulfonamides; plasmid-mediated",
+      "Chromosomal DHFR (folA) mutations reducing drug binding",
+      "Overproduction of PABA (in some Staphylococcus)",
+      "Intrinsic thymidine auxotrophs (bypass folate pathway)"
+    ],
+    spectrum: "Broad: E. coli (UTI), S. aureus (MRSA SSTI), PCP (Pneumocystis jirovecii), Toxoplasma, Nocardia, Stenotrophomonas maltophilia",
+    notes: "Drug of choice for PCP prophylaxis/treatment, Nocardia, Stenotrophomonas. Sulfonamide allergy common. Monitor K+ (can cause hyperkalaemia)."
+  },
+
+  // ─── LIPOPEPTIDES ───
+  {
+    id: "daptomycin",
+    name: "Daptomycin (Cubicin)",
+    class: "Lipopeptides",
+    subclass: "Cyclic lipopeptides",
+    moa: "Calcium-dependent insertion of lipid tail into gram-positive cytoplasmic membrane. Forms oligomeric pores → rapid membrane depolarisation → loss of intracellular K+ → cessation of RNA, DNA, and protein synthesis → cell death. Bactericidal, concentration-dependent. INACTIVATED by pulmonary surfactant — cannot be used for pneumonia.",
+    mor: [
+      "mprF gene mutations — MprF (lysyl-phosphatidylglycerol synthase/flippase) adds lysine to PG, increasing positive charge → electrostatic repulsion of daptomycin (cationic)",
+      "yycG/walK/walR gene mutations — cell envelope stress response regulators reducing membrane disruption",
+      "Increased membrane fluidity changes",
+      "Cardiolipin synthase (cls2) mutations altering membrane composition",
+      "Cross-resistance with vancomycin (VISA/VRSA strains often show daptomycin non-susceptibility)"
+    ],
+    spectrum: "Gram-positives only: MRSA, VRE, VISA, enterococcal endocarditis, bacteraemia",
+    notes: "Monitor CK weekly — myopathy. Dose 6 mg/kg for bacteraemia/right-sided endocarditis, 10–12 mg/kg for left-sided/bone. Inactivated by lung surfactant."
+  },
+
+  // ─── PHOSPHONIC ACIDS ───
+  {
+    id: "fosfomycin",
+    name: "Fosfomycin (Monurol, Fosfocin)",
+    class: "Phosphonic acids",
+    subclass: "Phosphonic acid antibiotics",
+    moa: "Structural analogue of phosphoenolpyruvate (PEP). Inhibits MurA (UDP-N-acetylglucosamine-3-O-enolpyruvyltransferase) — the first step of peptidoglycan synthesis (cytoplasmic stage). Enters cell via GlpT (glycerol-3-phosphate transporter) or UhpT (glucose-6-phosphate transporter) — active transport. Bactericidal. Broad spectrum.",
+    mor: [
+      "fosA gene (metalloenzyme glutathione transferase) — inactivates fosfomycin by glutathione conjugation; plasmid-mediated in gram-negatives",
+      "fosB gene (Mg²⁺-dependent thiol transferase) — in Staphylococcus/Enterococcus",
+      "fosC gene (kinase) — phosphorylates fosfomycin",
+      "murA mutations (Cys115Asp → Asp115) — removes fosfomycin binding cysteine target",
+      "Transport gene mutations (glpT, uhpT) — prevent intracellular entry"
+    ],
+    spectrum: "E. coli (UTI), MRSA, VRE, CRE Klebsiella (variable); broad but resistance emerges quickly on therapy if used alone",
+    notes: "Oral single dose for uncomplicated UTI (3g sachet). IV fosfomycin for systemic infections — often combined. Reserve for resistant organisms."
+  },
+
+  // ─── NITROFURANS ───
+  {
+    id: "nitrofurantoin",
+    name: "Nitrofurantoin (MacroBID)",
+    class: "Nitrofurans",
+    subclass: "Nitrofurans",
+    moa: "Prodrug. Reduced by bacterial nitroreductases (NfsA, NfsB) to reactive electrophilic intermediates. These simultaneously damage bacterial DNA (strand breaks), ribosomes, protein synthesis, and cell wall synthesis — multiple mechanisms prevent single-step high-level resistance. Active only in urine (achieves high urinary concentrations).",
+    mor: [
+      "nfsA/nfsB mutations or deletions — loss of nitroreductase activity (primary mechanism)",
+      "oqxAB efflux pump (plasmid-mediated, especially in Klebsiella) — active efflux",
+      "Intrinsic resistance: Proteus, Pseudomonas, Klebsiella (variable), Serratia — poor nitroreductase activity or efflux",
+      "Resistance is less common than for other antibiotics due to multi-target mechanism"
+    ],
+    spectrum: "E. coli (UTI), Staphylococcus saprophyticus; NOT Proteus, Pseudomonas, Serratia",
+    notes: "Urine only — not for pyelonephritis or systemic infection. Risk of pulmonary toxicity with long-term use. Avoid in eGFR <30 (inadequate urinary concentration)."
+  },
+
+  // ─── POLYMYXINS ───
+  {
+    id: "colistin",
+    name: "Colistin (Polymyxin E) & Polymyxin B",
+    class: "Polymyxins",
+    subclass: "Polymyxins",
+    moa: "Polycationic cyclic lipopeptides. Electrostatic interaction with negatively charged lipopolysaccharide (LPS) of gram-negative outer membrane. Displace Mg²+ and Ca²+ that stabilise LPS → detergent-like disruption of outer and inner membranes → rapid bactericidal killing. Concentration-dependent.",
+    mor: [
+      "mcr-1 to mcr-9 genes (mobile colistin resistance) — phosphoethanolamine transferases modify lipid A (add phosphoethanolamine), reducing negative charge → reduced binding. Plasmid-mediated, transmissible.",
+      "pmrA/pmrB (PhoPQ, PmrAB) regulatory mutations — upregulate LPS modifications (lipid A aminoarabinose addition in Klebsiella/E. coli, phosphoethanolamine in Pseudomonas)",
+      "lpxA/lpxB/lpxD mutations (complete lipid A loss in Acinetobacter) — removes colistin target",
+      "mgrB mutations (Klebsiella pneumoniae) — upregulate PhoPQ pathway",
+      "Intrinsic resistance: all gram-positives, Proteus/Serratia/Burkholderia (modified LPS)"
+    ],
+    spectrum: "Gram-negatives only: CRE (KPC/NDM/OXA Klebsiella), MDR Pseudomonas, CRAB Acinetobacter — last-resort agent",
+    notes: "Nephrotoxicity and neurotoxicity major concerns. TDM available in specialised centres. Polymyxin B: less renal toxicity (not renally excreted). Inhaled colistin for Pseudomonas in CF."
+  },
+
+  // ─── PHENICOLS ───
+  {
+    id: "chloramphenicol",
+    name: "Chloramphenicol",
+    class: "Phenicols",
+    subclass: "Chloramphenicol",
+    moa: "Binds 50S ribosomal subunit at the 23S rRNA (domain V) near the peptidyl transferase centre — same region as linezolid but slightly different binding. Blocks peptide bond formation (prevents aminoacyl-tRNA from binding the acceptor site). Bacteriostatic; bactericidal against S. pneumoniae, H. influenzae, N. meningitidis.",
+    mor: [
+      "cat genes (chloramphenicol acetyltransferases) — acetylation of hydroxyl groups prevents ribosome binding (main mechanism)",
+      "cfr gene (23S rRNA methylation at A2503) — cross-resistance to PhLOPSA group (phenicols, lincosamides, oxazolidinones, pleuromutilins, streptogramins A)",
+      "Efflux pumps (Cml proteins, MFS family)",
+      "Outer membrane permeability reduction"
+    ],
+    spectrum: "Broad: gram-positives, gram-negatives, anaerobes, atypicals, Salmonella, rickettsiae",
+    notes: "Aplastic anaemia risk (rare, idiosyncratic, 1:25,000–40,000) limits systemic use. Eye drops/ear drops remain widely used. IV use for meningitis in penicillin allergy in resource-limited settings."
+  },
+
+  // ─── TOPICAL ANTIBIOTICS ───
+  {
+    id: "mupirocin",
+    name: "Mupirocin (Bactroban)",
+    class: "Pseudomonic acids",
+    subclass: "Topical antibiotics",
+    moa: "Binds the editing site of bacterial isoleucyl-tRNA synthetase (IleRS) with high affinity, preventing the enzyme from charging tRNA with isoleucine → depletion of isoleucyl-tRNA → protein synthesis arrest. Bacteriostatic at low concentrations; bactericidal at high concentrations. Structurally unique — no cross-resistance with other antibiotic classes.",
+    mor: [
+      "mupA (ileS-2) — high-level resistance (MIC ≥512 mg/L): plasmid-encoded alternative IleRS with low mupirocin affinity; transferable; most clinically important",
+      "Chromosomal IleRS mutations — low-level resistance (MIC 8–256 mg/L)",
+      "Cross-resistance risk if used repeatedly (especially for decolonisation protocols)"
+    ],
+    spectrum: "Topical gram-positives: MSSA, MRSA — nasal decolonisation; impetigo",
+    notes: "Nasal MRSA decolonisation (2% ointment). Mupirocin resistance rate rising in UK — affects decolonisation protocols. Not for systemic use."
+  },
+  {
+    id: "fusidic-acid",
+    name: "Fusidic Acid (Fucidin)",
+    class: "Fusidanes",
+    subclass: "Fusidic acid",
+    moa: "Inhibits bacterial protein synthesis by binding elongation factor G (EF-G) — prevents translocation of the ribosome along mRNA after peptide bond formation. The EF-G·GDP·fusidic acid complex is 'frozen' on the ribosome. Bacteriostatic; activity against gram-positives predominantly.",
+    mor: [
+      "fusA chromosomal mutations in EF-G — reduced fusidic acid binding (most common); multiple different positions reported",
+      "fusB, fusC, fusD genes — fusidic acid resistance proteins (FusB family) protect EF-G from fusidic acid; fusB on plasmids/pathogenicity islands in Staphylococcus",
+      "fusE — ribosomal protein mutations",
+      "Resistance develops rapidly if used as monotherapy — always combine"
+    ],
+    spectrum: "Gram-positives: MSSA, MRSA (topical/systemic); Staphylococcus",
+    notes: "Topical (eye drops, cream) and systemic. Must be combined with another anti-staphylococcal agent for systemic use (resistance emerges rapidly). Used for MRSA osteomyelitis combination therapy."
+  },
+
+  // ─── NITROIMIDAZOLES ───
+  {
+    id: "metronidazole",
+    name: "Metronidazole (Flagyl)",
+    class: "Nitroimidazoles",
+    subclass: "Nitroimidazoles",
+    moa: "Prodrug. In anaerobic bacteria and parasites, the nitro group is reduced by bacterial ferredoxin/electron transport components (pyruvate:ferredoxin oxidoreductase, PFOR) → cytotoxic nitro radical anion intermediates → damage DNA (strand breaks) and other macromolecules. Bactericidal against strict anaerobes. Requires anaerobic conditions for activation.",
+    mor: [
+      "nim genes (nimA-nimJ) — encode 5-nitroimidazole reductases that inactivate drug before activation; plasmid/chromosomal in Bacteroides, Prevotella",
+      "rdxA/frxA mutations (H. pylori) — loss of oxygen-insensitive nitroreductase activity → reduced activation",
+      "Increased DNA repair (recA upregulation) in some strains",
+      "Aerobic organisms intrinsically resistant (cannot activate the drug without anaerobic metabolism)"
+    ],
+    spectrum: "Strict anaerobes (Bacteroides, Clostridium, Fusobacterium), H. pylori, Clostridioides difficile, protozoa (Giardia, Trichomonas, Entamoeba)",
+    notes: "Disulfiram-like reaction with alcohol. First-line for Bacteroides, BV, Giardia, Trichomonas, C. diff (second-line to vancomycin/fidaxomicin for CDI). Peripheral neuropathy with prolonged use."
+  },
+
+  // ─── MACROCYCLIC ANTIBIOTICS ───
+  {
+    id: "fidaxomicin",
+    name: "Fidaxomicin (Dificid)",
+    class: "Macrocyclic antibiotics",
+    subclass: "Macrocyclics",
+    moa: "Inhibits bacterial RNA polymerase (RNAP) by binding the 'switch region' (switch II loop of the beta subunit) — a site distinct from rifampicin. Blocks the transition of RNAP from the open promoter complex to the elongation complex (initiation step). Bactericidal for C. difficile; minimal gut microbiome disruption (narrow spectrum, minimal systemic absorption).",
+    mor: [
+      "rpoB mutations at the switch region binding site (different loci from rifampicin resistance mutations)",
+      "Intrinsic narrow spectrum limits resistance selection outside gut",
+      "Resistance in C. difficile is rare; reported mutations in rpoB at switch II domain"
+    ],
+    spectrum: "Clostridioides difficile only (narrow); minimal activity against normal gut flora",
+    notes: "Superior to vancomycin in preventing CDI recurrence. Minimal systemic absorption — acts locally in gut. Expensive. Preferred for first recurrence or high recurrence risk patients."
+  },
+
+  // ─── PLEUROMUTILINS ───
+  {
+    id: "lefamulin",
+    name: "Lefamulin (Xenleta)",
+    class: "Pleuromutilins",
+    subclass: "Pleuromutilins",
+    moa: "First systemic pleuromutilin antibiotic for human use. Binds 50S ribosomal subunit at the peptidyl transferase centre (domain V, 23S rRNA), interacting with both the A and P binding sites simultaneously. Inhibits peptide bond formation. Distinct binding mode from other 50S inhibitors → minimal cross-resistance with macrolides, lincosamides, or oxazolidinones.",
+    mor: [
+      "cfr gene (23S rRNA A2503 methylation) — cross-resistance with PhLOPSA group",
+      "Mutations in 23S rRNA (domain V region, e.g. G2061A, A2503)",
+      "vga(A), vga(E) genes (ABC-F ribosome protection proteins) — some cross with streptogramin A",
+      "Plasmid-mediated efflux in Staphylococcus"
+    ],
+    spectrum: "Community-acquired bacterial pneumonia (CABP): S. pneumoniae, S. aureus (MRSA — limited), H. influenzae, atypicals",
+    notes: "IV and oral formulations (unique among new antibiotics). Approved for CABP. Active against atypicals and drug-resistant S. pneumoniae. QTc prolongation risk."
+  },
+
+  // ─── POLYPEPTIDES ───
+  {
+    id: "bacitracin",
+    name: "Bacitracin",
+    class: "Polypeptide antibiotics",
+    subclass: "Cyclic polypeptides",
+    moa: "Binds undecaprenyl pyrophosphate (C55-PP, or bactoprenol pyrophosphate) — the lipid carrier that transports peptidoglycan precursors across the cytoplasmic membrane. Blocks dephosphorylation of C55-PP back to C55-P, preventing recycling of the lipid carrier → peptidoglycan synthesis arrest. Requires zinc or other metal ions for activity.",
+    mor: [
+      "bcrABC operon — ABC transporter efflux system; plasmid-encoded (pBC16 family)",
+      "bacA (undecaprenyl pyrophosphate phosphatase upregulation) — increased C55-P recycling overcoming inhibition",
+      "Altered membrane composition reducing drug penetration",
+      "Gram-negative intrinsic resistance (outer membrane barrier)"
+    ],
+    spectrum: "Topical gram-positives: Staphylococcus, Streptococcus",
+    notes: "Topical use only (nephrotoxicity with systemic use). Bacitracin disk used in lab to differentiate Streptococcus pyogenes (sensitive) from other streptococci."
+  },
+
+  // ─── ANTI-MYCOBACTERIALS ───
+  {
+    id: "rifampicin",
+    name: "Rifampicin (Rifampin)",
+    class: "Rifamycins",
+    subclass: "Anti-mycobacterials",
+    moa: "Binds beta subunit of bacterial DNA-dependent RNA polymerase (RNAP) at the Rifampicin Resistance Determining Region (RRDR) in the rpoB gene product. Blocks the elongation of RNA transcripts shortly after initiation. Bactericidal, rapidly. Excellent intracellular penetration — key for mycobacteria within macrophages. Potent CYP450 inducer.",
+    mor: [
+      "rpoB mutations (RRDR region, codons 516, 526, 531 most common in TB — S531L is most frequent globally) — single mutations cause high-level resistance",
+      "ADP-ribosylation of rifampicin by arr (ADP-ribosyltransferase) — in some gram-negatives and M. smegmatis",
+      "Efflux pumps (multiple species)",
+      "Intrinsic resistance: gram-negatives (outer membrane permeability), Nocardia (efflux)"
+    ],
+    spectrum: "M. tuberculosis (first-line), M. leprae, MRSA (combination), S. aureus biofilm (combination), Listeria, N. meningitidis prophylaxis",
+    notes: "Never use as monotherapy (resistance develops rapidly). Stains body fluids orange-red. Massive drug-drug interactions (CYP3A4 inducer). Critical for TB and rifampicin-susceptible MDR-TB regimens."
+  },
+  {
+    id: "isoniazid",
+    name: "Isoniazid (INH)",
+    class: "Nicotinamide analogues",
+    subclass: "Anti-mycobacterials",
+    moa: "Prodrug activated by catalase-peroxidase KatG in M. tuberculosis → reactive intermediates (isonicotinyl-NADH). The isonicotinyl-NADH complex potently inhibits InhA (enoyl-ACP reductase, component of FAS-II fatty acid synthase system) → block of mycolic acid synthesis → disruption of mycobacterial cell wall. Also inhibits DHPS and other targets. Bactericidal against actively replicating bacilli.",
+    mor: [
+      "katG mutations (S315T most common — 50–90% of INH-resistant TB worldwide) — reduced prodrug activation",
+      "inhA promoter mutations (C-15T) — overexpression of InhA overcoming inhibition; associated with low-level resistance and concurrent ethionamide cross-resistance",
+      "ahpC mutations — upregulation of alkyl hydroperoxide reductase as compensatory mechanism"
+    ],
+    spectrum: "M. tuberculosis exclusively (in clinical practice)",
+    notes: "Standard TB regimen backbone (2HRZE/4HR). Pyridoxine (B6) co-administration prevents peripheral neuropathy. LTBI treatment (6H or 3HP with rifapentine)."
+  },
+  {
+    id: "ethambutol",
+    name: "Ethambutol (EMB)",
+    class: "Ethambutol",
+    subclass: "Anti-mycobacterials",
+    moa: "Inhibits arabinosyltransferases EmbA, EmbB, and EmbC — enzymes required for biosynthesis of arabinogalactan and lipoarabinomannan (LAM), key components of mycobacterial cell wall. Bacteriostatic. Protects against emergence of rifampicin/isoniazid resistance during combination therapy.",
+    mor: [
+      "embB mutations (codon 306 — M306I/V most common) — altered arabinosyltransferase target",
+      "embA/embC mutations",
+      "Overexpression of emb genes (increased target production)"
+    ],
+    spectrum: "M. tuberculosis, M. avium complex (MAC), other NTM",
+    notes: "Optic neuritis/colour vision loss — monthly visual acuity monitoring. Dose-dependent toxicity. Part of standard TB quadruple therapy (2HRZE phase)."
+  },
+  {
+    id: "pyrazinamide",
+    name: "Pyrazinamide (PZA)",
+    class: "Pyrazinamides",
+    subclass: "Anti-mycobacterials",
+    moa: "Prodrug: converted to pyrazinoic acid (POA) by nicotinamidase/pyrazinamidase (pncA gene product). POA: protonated in acidic pH (within macrophage phagolysosomes) → penetrates mycobacterial membrane. Multiple proposed targets: inhibition of fatty acid synthase I (FasI), trans-translation (RpsA — ribosome recycling factor), PanD (aspartate decarboxylase in CoA synthesis). Active against semi-dormant bacilli in acidic environments.",
+    mor: [
+      "pncA mutations (most common, >90% of PZA-resistant TB) — loss of pyrazinamidase activity, prevent prodrug activation",
+      "rpsA mutations (S299R) — alternative ribosome recycling target mutations",
+      "panD mutations (emerging)",
+      "Intrinsic resistance: M. bovis (natural pncA T169C mutation — rationale for excluding PZA from BCG)"]
+    ,
+    spectrum: "M. tuberculosis (essential for sterilising phase); active at acidic pH in macrophages",
+    notes: "Hyperuricaemia — monitor uric acid, avoid in gout. Hepatotoxicity. Critical for shortening TB treatment from 9 to 6 months (sterilising activity)."
+  },
+  {
+    id: "bedaquiline",
+    name: "Bedaquiline (Sirturo)",
+    class: "Diarylquinolines",
+    subclass: "Novel anti-mycobacterials",
+    moa: "Inhibits mycobacterial ATP synthase (specifically the c-subunit of the F₀ portion — atpE). Binds oligomeric c-ring, blocking proton translocation and ATP generation → energy depletion → bactericidal killing. Unique mechanism — no cross-resistance with other TB drugs. Active against both actively replicating and dormant bacilli.",
+    mor: [
+      "atpE mutations (I66M, A63P, others) — altered ATP synthase c-subunit reducing binding",
+      "Rv0678 mutations — upregulate MmpL5 efflux pump system; also causes cross-resistance with clofazimine",
+      "pepQ mutations (emerging) — mechanism not fully elucidated",
+      "Cross-resistance with clofazimine due to shared Rv0678/MmpL5 efflux pathway"
+    ],
+    spectrum: "M. tuberculosis (including MDR-TB, XDR-TB); significant activity against NTM",
+    notes: "QTc prolongation — monitor ECG. Long tissue half-life (~5.5 months). Core component of WHO BPaL regimen (with pretomanid + linezolid) for pre-XDR/XDR-TB."
+  },
+  {
+    id: "delamanid",
+    name: "Delamanid (Deltyba)",
+    class: "Nitroimidazo-oxazoles",
+    subclass: "Novel anti-mycobacterials",
+    moa: "Prodrug activated by mycobacterial deazaflavin-dependent nitroreductase (Ddn). Reduced derivative inhibits mycolic acid synthesis specifically — blocks methoxy-mycolic and keto-mycolic acid synthesis (FAS-II pathway, different target from isoniazid). Also produces toxic reactive nitrogen species (RNS).",
+    mor: [
+      "ddn mutations — loss of nitroreductase, preventing prodrug activation (most common mechanism)",
+      "fgd1 mutations (glucose-6-phosphate dehydrogenase, F420 biosynthesis) — reduces cofactor availability for Ddn",
+      "fbiA, fbiB, fbiC mutations — F420 biosynthesis pathway, reduces Ddn activity"
+    ],
+    spectrum: "M. tuberculosis (MDR-TB, XDR-TB)",
+    notes: "QTc prolongation. Used in combination for MDR-TB. Requires albumin for solubilisation. Pregnancy registry data limited."
+  },
+  {
+    id: "pretomanid",
+    name: "Pretomanid (PA-824)",
+    class: "Nitroimidazo-oxazines",
+    subclass: "Novel anti-mycobacterials",
+    moa: "Prodrug, activated by Ddn (same as delamanid). Two mechanisms: (1) inhibits mycolic acid synthesis (like delamanid); (2) generates toxic reactive nitrogen species (RNS: NO, nitric oxide) under anaerobic conditions — kills dormant bacilli. Dual activity against replicating and non-replicating persisters.",
+    mor: [
+      "ddn mutations — loss of Ddn nitroreductase activity",
+      "fgd1, fbiA, fbiB, fbiC mutations — F420 pathway disruption",
+      "Cross-resistance with delamanid (shared activation pathway)"
+    ],
+    spectrum: "M. tuberculosis (pre-XDR/XDR-TB); component of BPaL and BPaLM regimens",
+    notes: "FDA/EMA approved only for use in BPaL (bedaquiline-pretomanid-linezolid) regimen. QTc prolongation, peripheral neuropathy, myelosuppression."
+  },
+  {
+    id: "2nd-line-atd",
+    name: "2nd Line ATDs: PAS, Capreomycin, Cycloserine, Ethionamide/Prothionamide",
+    class: "2nd line anti-tuberculars",
+    subclass: "Anti-mycobacterials",
+    moa: "PAS (para-aminosalicylic acid): inhibits DHPS (folate pathway) and iron uptake. Capreomycin (cyclic peptide): binds 16S rRNA (30S subunit) + 23S rRNA junction, inhibiting translocation — similar to aminoglycosides. Cycloserine: inhibits D-Ala:D-Ala ligase (Ddl) and alanine racemase (Alr) → reduces peptidoglycan precursor D-Ala-D-Ala. Ethionamide/Prothionamide: activated by EthA/MymA → inhibits InhA (same target as isoniazid, same FAS-II pathway).",
+    mor: [
+      "PAS: folC mutations (dihydrofolate synthase), thyA mutations, ribD",
+      "Capreomycin: tlyA gene (16S/23S rRNA methylation), rrs mutations (A1401G — same as aminoglycosides, cross-resistance)",
+      "Cycloserine: cycA mutations (reduced transport), alrA overexpression, ald mutations (increased D-Ala production)",
+      "Ethionamide: ethA mutations (reduced activation), inhA promoter mutations (cross-resistance with INH), etbR regulator mutations"
+    ],
+    spectrum: "M. tuberculosis (MDR-TB regimens)",
+    notes: "These drugs are part of WHO Group C MDR-TB regimens when core agents (BDQ, PTM, LZD) are unavailable or contraindicated."
+  },
+  {
+    id: "dapsone",
+    name: "Dapsone (DDS)",
+    class: "Sulfones",
+    subclass: "Anti-mycobacterials / Antiparasitics",
+    moa: "Structural analogue of PABA. Competitively inhibits dihydropteroate synthase (DHPS) — same target as sulfonamides. Blocks folate synthesis → impairs nucleotide synthesis. Also has anti-inflammatory effects (inhibits neutrophil myeloperoxidase). Bacteriostatic against M. leprae.",
+    mor: [
+      "folP1 mutations in M. leprae — altered DHPS reducing dapsone affinity",
+      "Intrinsic: aerobic organisms with exogenous folate uptake or thymidine auxotrophs"
+    ],
+    spectrum: "M. leprae (leprosy); Pneumocystis jirovecii (PCP prophylaxis alternative); toxoplasmosis (with pyrimethamine)",
+    notes: "G6PD deficiency screening essential (haemolysis risk). Methaemoglobinaemia. Part of WHO multidrug therapy (MDT) for leprosy. Also used in dermatology (IgA-mediated conditions)."
+  },
+  {
+    id: "clofazimine",
+    name: "Clofazimine (Lamprene)",
+    class: "Riminophenazines",
+    subclass: "Anti-mycobacterials",
+    moa: "Multiple mechanisms: (1) binds mycobacterial guanine-rich DNA sequences, blocking DNA replication; (2) generates reactive oxygen species (ROS) via redox cycling (NADH-dependent reduction → semiquinone → reoxidation → superoxide); (3) disrupts potassium transport; (4) inhibits phospholipase A2. Bacteriostatic to bactericidal — slow onset (anti-inflammatory effects seen early).",
+    mor: [
+      "Rv0678 mutations — upregulate MmpL5/MmpS5 efflux pump; cross-resistance with bedaquiline (major concern in MDR-TB regimens)",
+      "pepQ mutations (emerging, less well characterised)",
+      "Efflux pump upregulation in NTM"
+    ],
+    spectrum: "M. leprae (WHO MDT), M. tuberculosis (MDR-TB), MAC (NTM)",
+    notes: "Skin/body fluid discolouration (red-brown-black) — reversible but distressing to patients. Accumulates in tissues (adipose, macrophages). QTc monitoring needed. Clofazimine + bedaquiline cross-resistance via Rv0678 is clinically important."
+  },
+
+  // ─── ANTIFUNGALS ───
+  {
+    id: "amphotericin",
+    name: "Amphotericin B (Fungizone, AmBisome)",
+    class: "Antifungals",
+    subclass: "Polyenes",
+    moa: "Binds ergosterol in fungal cell membrane with high affinity. Forms aqueous pores/channels → rapid loss of K+, Na+, H+, and other cytoplasmic contents → membrane depolarisation and cell death. Fungicidal. Liposomal formulation (AmBisome) reduces nephrotoxicity by concentrating drug at fungal cell membranes rather than mammalian membranes (which contain cholesterol not ergosterol).",
+    mor: [
+      "Reduced ergosterol content — ERG2, ERG3, ERG6 mutations (point mutations in ergosterol biosynthesis pathway) → less target available for drug binding",
+      "Ergosterol replacement by other sterols (e.g. fecosterol) that bind amphotericin poorly",
+      "Membrane lipid composition changes (flippase mutations reducing ergosterol surface exposure)",
+      "Intrinsic resistance: Candida lusitaniae, Trichosporon, Cryptococcus (occasional)"
+    ],
+    spectrum: "Invasive aspergillosis, mucormycosis (first-line), Cryptococcus, endemic fungi (Histoplasma, Coccidioides, Blastomyces), Candida (declining use)",
+    notes: "Nephrotoxicity and infusion reactions with conventional formulation. Liposomal (AmBisome) preferred. Essential for mucormycosis (echinocandins do NOT cover Mucor). Monitor K+, Mg2+, creatinine."
+  },
+  {
+    id: "azoles",
+    name: "Azoles (Fluconazole, Voriconazole, Itraconazole, Posaconazole, Isavuconazole)",
+    class: "Antifungals",
+    subclass: "Azoles",
+    moa: "Inhibit fungal lanosterol 14-alpha-demethylase (Erg11p/CYP51) — a cytochrome P450 enzyme that converts lanosterol to ergosterol. Azoles bind the haem iron of CYP51 via their imidazole/triazole nitrogen. Ergosterol depletion disrupts membrane fluidity, permeability, and function → inhibit cell growth. Fungistatic (fluconazole) to fungicidal (voriconazole against Aspergillus at high concentrations).",
+    mor: [
+      "ERG11 point mutations (Y132F, K143R, F449L in Candida auris; Y121F, T289A in Candida albicans) — altered CYP51 reducing drug binding",
+      "CDR1, CDR2 genes (ABC transporter efflux) — overexpression driven by Tac1p transcription factor",
+      "MDR1 gene (MFS efflux) — overexpression driven by Mrr1p",
+      "ERG3 mutations — loss of delta-5,6-desaturase; accumulation of 14-alpha-methyl fecosterol (not toxic) bypasses ergosterol depletion effects",
+      "CYP51A mutations in Aspergillus fumigatus (TR34/L98H, TR46/Y121F/T289A — tandem repeat promoter + missense) — azole-resistant Aspergillus, environmentally acquired (azole fungicide use in agriculture)"
+    ],
+    spectrum: "Fluconazole: Candida (except C. krusei/C. glabrata); Voriconazole: Aspergillus, most moulds; Posaconazole: Mucor (prophylaxis), Aspergillus; Isavuconazole: Aspergillus + Mucorales",
+    notes: "Significant CYP450 drug interactions. Voriconazole TDM essential. Fluconazole: NOT active vs Aspergillus. C. auris — often pan-azole resistant. EUCAST/CLSI breakpoints differ."
+  },
+  {
+    id: "echinocandins",
+    name: "Echinocandins (Caspofungin, Micafungin, Anidulafungin)",
+    class: "Antifungals",
+    subclass: "Echinocandins",
+    moa: "Non-competitive inhibition of beta-1,3-D-glucan synthase (encoded by FKS1/FKS2/FKS3) — the enzyme that polymerises UDP-glucose into beta-glucan chains in the fungal cell wall. Beta-glucan depletion → osmotic fragility → cell lysis. Fungicidal against Candida; fungistatic against Aspergillus (affects hyphal tip growth). This target is absent in mammalian cells → minimal toxicity.",
+    mor: [
+      "FKS1/FKS2 mutations (hot-spot regions HS1: F641 area; HS2: R1361 area) — reduce enzyme affinity for drug; most common mechanism in breakthrough Candida infections",
+      "S. cerevisiae FKS2 used as surrogate in some lab assays",
+      "Intrinsic resistance: Cryptococcus neoformans (no glucan synthase accessible), Mucorales, Fusarium, Trichosporon",
+      "Emerging in Candida auris (FKS1 mutations + combination of resistance mechanisms)"
+    ],
+    spectrum: "Candida spp. (including azole-resistant, C. auris — variable); Aspergillus (not moulds broadly). NOT Cryptococcus, Mucor, Fusarium.",
+    notes: "First-line for invasive candidiasis. Minimal drug interactions. Well tolerated. Anidulafungin: no hepatic metabolism (safe in liver disease). Monitor liver enzymes (caspofungin)."
+  },
+  {
+    id: "nystatin",
+    name: "Nystatin",
+    class: "Antifungals",
+    subclass: "Polyenes (topical)",
+    moa: "Polyene macrolide (same class as amphotericin B). Binds ergosterol in fungal cell membrane → pore formation → loss of K+ and cellular contents → cell death. Fungicidal. Poorly absorbed from GI tract — used topically and for oral/GI decontamination only.",
+    mor: [
+      "ERG mutations reducing ergosterol content (same mechanisms as amphotericin)",
+      "Candida lusitaniae intrinsic resistance",
+      "Not meaningful clinically as it is not used systemically"
+    ],
+    spectrum: "Candida spp. (oral candidiasis, oesophageal, topical skin/vaginal)",
+    notes: "Topical and oral use only (not systemically absorbed). Oral suspension for oropharyngeal candidiasis (nystatin swish-and-swallow). Vaginal pessaries. Bitter taste affects compliance."
+  },
+  {
+    id: "5-fc",
+    name: "5-Flucytosine (5-FC, Flucytosine)",
+    class: "Antifungals",
+    subclass: "Fluorinated pyrimidines",
+    moa: "Prodrug: taken up by fungal cells via cytosine permease (FCY2). Converted to 5-fluorouracil (5-FU) by cytosine deaminase (FCA1). 5-FU is phosphorylated to: (1) 5-FUMP → 5-FUDP → 5-FUTP → inhibits RNA synthesis; (2) 5-FDUP → 5-FDUMP → inhibits thymidylate synthase (TS) → blocks dTMP synthesis → DNA synthesis arrest. Mammalian cells lack cytosine deaminase → selective toxicity.",
+    mor: [
+      "FCY1 mutations (cytosine deaminase) — reduced conversion of 5-FC to 5-FU (most common)",
+      "FCY2 mutations (cytosine permease) — reduced drug uptake",
+      "FUR1 mutations (UPRTase — uracil phosphoribosyltransferase) — reduced conversion to active metabolites",
+      "Resistance develops rapidly if used as monotherapy — always combine with amphotericin B"
+    ],
+    spectrum: "Cryptococcus neoformans (combination with AmB for meningitis), Candida (adjunct)",
+    notes: "TDM essential (narrow therapeutic window). Myelosuppression, hepatotoxicity. Never use as monotherapy. Classic combination: AmB + 5-FC for Cryptococcal meningitis (IDSA/WHO guidelines)."
+  },
+  {
+    id: "terbinafine",
+    name: "Terbinafine (Lamisil)",
+    class: "Antifungals",
+    subclass: "Allylamines",
+    moa: "Inhibits squalene epoxidase (Erg1p) — the enzyme converting squalene to squalene epoxide in ergosterol biosynthesis pathway. Ergosterol depletion + squalene accumulation (toxic at high concentrations) → fungicidal against dermatophytes; fungistatic against Candida. High keratin affinity → persists in skin, nail, hair.",
+    mor: [
+      "ERG1 (squalene epoxidase) mutations — reduced drug binding (L393S, F397L, F412I, H440Y in dermatophytes — Trichophyton indotineae — increasingly common in South Asia/UK)",
+      "ABC transporter efflux upregulation",
+      "Intrinsic resistance: Candida (fungistatic, not fungicidal — limited efficacy)"
+    ],
+    spectrum: "Dermatophytes (Trichophyton, Microsporum, Epidermophyton) — tinea unguium, corporis, pedis",
+    notes: "First-line for onychomycosis. Terbinafine-resistant T. indotineae emerging — important UK public health issue. Hepatotoxicity monitoring. 6 weeks (fingernail) — 12 weeks (toenail)."
+  },
+  {
+    id: "nikkomycin-z",
+    name: "Nikkomycin Z",
+    class: "Antifungals (investigational)",
+    subclass: "Chitin synthase inhibitors",
+    moa: "Competitive inhibitor of chitin synthase (Chs) — blocks polymerisation of N-acetylglucosamine (GlcNAc) into chitin, a structural component of fungal cell walls. Structural analogue of UDP-GlcNAc (the chitin synthase substrate). Synergistic with echinocandins and azoles. Fungicidal against some endemic fungi.",
+    mor: [
+      "Chitin synthase isoforms (multiple CHS genes) may compensate for inhibited isoform",
+      "Limited clinical data on resistance mechanisms",
+      "Intrinsic variation in cell wall chitin content between species"
+    ],
+    spectrum: "Coccidioides immitis (most potent), Histoplasma capsulatum, Blastomyces; investigational",
+    notes: "Not currently FDA-approved as monotherapy. Phase II trials for coccidioidomycosis. Investigational drug — not in routine clinical use."
+  },
+  {
+    id: "ibrexafungerp",
+    name: "Ibrexafungerp (Brexafemme)",
+    class: "Antifungals",
+    subclass: "Triterpenoids / Glucan synthase inhibitors",
+    moa: "First-in-class triterpenoid antifungal. Inhibits beta-1,3-D-glucan synthase (FKS1/FKS2) — same target as echinocandins but binds a different site on the enzyme. Oral bioavailability (unlike echinocandins, which are IV only). Fungicidal against Candida.",
+    mor: [
+      "FKS1 hot-spot mutations — can cause cross-resistance with echinocandins (same target; different binding site may allow some activity against echinocandin-resistant strains)",
+      "Some FKS1 mutations may not confer cross-resistance due to different binding geometry"
+    ],
+    spectrum: "Vulvovaginal candidiasis (VVC), recurrent VVC; C. auris (in vitro data); invasive candidiasis (trials ongoing)",
+    notes: "FDA-approved 2021 for VVC. First oral glucan synthase inhibitor. Active in vitro against many fluconazole-resistant Candida strains. Teratogenic — contraception required."
+  },
+  {
+    id: "fosmanogepix",
+    name: "Fosmanogepix (APX001)",
+    class: "Antifungals (investigational)",
+    subclass: "Gwt1 inhibitors",
+    moa: "Prodrug of manogepix. Inhibits Gwt1 enzyme (inositol acylation enzyme, part of GPI-anchor biosynthesis pathway). GPI anchors are critical for cell wall biosynthesis and membrane integrity in fungi. Disruption of GPI-anchored proteins causes cell wall defects. Novel mechanism — no cross-resistance with existing antifungals.",
+    mor: [
+      "Gwt1 mutations reducing drug binding",
+      "Novel target — limited resistance data in clinical isolates",
+      "Potentially active against echinocandin- and azole-resistant strains"
+    ],
+    spectrum: "Candida auris, Candida spp. (including azole/echinocandin resistant), Aspergillus, endemic fungi; investigational",
+    notes: "Phase II/III trials ongoing. Oral formulation advantage. Promising for C. auris and MDR fungal infections."
+  },
+  {
+    id: "olorofim",
+    name: "Olorofim (Mirodenafil / PC945 inhaled; Opelconazole)",
+    class: "Antifungals",
+    subclass: "Orotomides / DHODH inhibitors",
+    moa: "First-in-class orotomide. Inhibits fungal dihydroorotate dehydrogenase (DHODH) — a mitochondrial enzyme in the pyrimidine de novo synthesis pathway. Blocks conversion of dihydroorotate to orotate → pyrimidine depletion → inhibition of RNA and DNA synthesis. Selective for fungal DHODH over human enzyme. Fungicidal.",
+    mor: [
+      "DHODH (pyrE/pyrD) mutations reducing olorofim binding",
+      "Upregulation of pyrimidine salvage pathway (bypassing de novo synthesis)",
+      "Limited clinical resistance data"
+    ],
+    spectrum: "Aspergillus spp. (including voriconazole-resistant A. fumigatus), Lomentospora prolificans, Scedosporium, other rare moulds; NOT Candida or Mucorales",
+    notes: "FDA Breakthrough Therapy designation. Active against azole-resistant Aspergillus. Phase III trials. Oral administration."
+  },
+
+  // ─── ANTIRETROVIRALS ───
+  {
+    id: "lamivudine",
+    name: "Lamivudine (3TC, Epivir)",
+    class: "Antiretrovirals",
+    subclass: "NRTIs (Nucleoside Reverse Transcriptase Inhibitors)",
+    moa: "Deoxycytidine analogue prodrug, phosphorylated intracellularly to 3TC-triphosphate. Competitively inhibits HIV reverse transcriptase (RT) by incorporation into viral DNA — 3TC-TP lacks 3'-OH group → chain termination of reverse transcription. Also active against HBV (inhibits HBV DNA polymerase).",
+    mor: [
+      "M184V/I mutation in HIV RT — most common NRTI resistance mutation; caused by 3TC/FTC; paradoxically restores tenofovir/zidovudine susceptibility",
+      "HBV YMDD motif mutations (rtM204I/V) — lamivudine-resistant HBV; cross-resistance with emtricitabine",
+      "Thymidine analogue mutations (TAMs: M41L, D67N, K70R, L210W, T215Y/F, K219Q) — reduce 3TC-TP incorporation"
+    ],
+    spectrum: "HIV-1, HIV-2, HBV",
+    notes: "Backbone NRTI in HIV regimens. M184V reduces viral fitness. Critical for HBV co-infection. Renal dose adjustment required."
+  },
+  {
+    id: "abacavir",
+    name: "Abacavir (ABC, Ziagen)",
+    class: "Antiretrovirals",
+    subclass: "NRTIs",
+    moa: "Guanosine analogue prodrug. Phosphorylated to carbovir triphosphate (CBV-TP). CBV-TP incorporates into HIV DNA → chain termination of reverse transcription (lacks 3'-OH). High intracellular concentrations allow twice-daily and once-daily dosing.",
+    mor: [
+      "K65R mutation — reduces phosphorylation/incorporation of abacavir",
+      "L74V mutation — select for abacavir/didanosine resistance",
+      "Thymidine analogue mutations (TAMs accumulation reduces activity)",
+      "Y115F mutation",
+      "HLA-B*57:01 — not resistance but pharmacogenomic hypersensitivity reaction (fever, rash, GI symptoms) — screen all patients before prescribing"
+    ],
+    spectrum: "HIV-1, HIV-2",
+    notes: "HLA-B*57:01 screening mandatory before initiation. Abacavir hypersensitivity reaction can be fatal on re-challenge. Part of Triumeq (ABC/3TC/DTG) and other co-formulations."
+  },
+  {
+    id: "emtricitabine",
+    name: "Emtricitabine (FTC, Emtriva)",
+    class: "Antiretrovirals",
+    subclass: "NRTIs",
+    moa: "Deoxycytidine analogue — closely related to lamivudine. Phosphorylated to FTC-TP → competitive inhibition of RT + chain termination. Long intracellular half-life enables once-daily dosing. Active against HIV and HBV.",
+    mor: [
+      "M184V/I — selects same mutation as lamivudine; essentially interchangeable for resistance purposes",
+      "K65R — reduces FTC incorporation",
+      "HBV rtM204I/V — cross-resistance with lamivudine"
+    ],
+    spectrum: "HIV-1, HIV-2, HBV",
+    notes: "Key component of Truvada (FTC/TDF) and Descovy (FTC/TAF) — PrEP backbones. Co-formulated in most modern HIV regimens. Skin hyperpigmentation in darker-skinned individuals."
+  },
+  {
+    id: "tenofovir",
+    name: "Tenofovir (TDF/TAF)",
+    class: "Antiretrovirals",
+    subclass: "NtRTIs (Nucleotide RTIs)",
+    moa: "Adenosine monophosphate analogue. TDF (tenofovir disoproxil fumarate) = oral prodrug; TAF (tenofovir alafenamide) = plasma-stable prodrug with higher intracellular TFV-DP concentrations. TFV-DP competitively inhibits RT → chain termination. Active against HIV, HBV (first-line for HBV). TAF: lower plasma tenofovir → less renal and bone toxicity vs TDF.",
+    mor: [
+      "K65R — primary tenofovir resistance mutation (reduces TFV-DP incorporation by RT)",
+      "K70E/G/Q — alternative resistance mutations",
+      "TAMs accumulation (partial cross-resistance with TDF)",
+      "HBV: rtA194T mutation (tenofovir-resistant HBV — uncommon)"
+    ],
+    spectrum: "HIV-1, HIV-2, HBV (first-line for chronic hepatitis B)",
+    notes: "TDF: nephrotoxicity, Fanconi syndrome, bone density loss. TAF: improved renal and bone safety profile. Monitor renal function and phosphate with TDF."
+  },
+  {
+    id: "efavirenz",
+    name: "Efavirenz (EFV, Sustiva)",
+    class: "Antiretrovirals",
+    subclass: "NNRTIs (Non-Nucleoside Reverse Transcriptase Inhibitors)",
+    moa: "Binds non-competitively to an allosteric hydrophobic pocket in HIV-1 RT (near but separate from polymerase active site). Induces conformational change that restricts mobility of the enzyme, slowing catalytic activity. Does NOT require phosphorylation (directly active). Once-daily dosing.",
+    mor: [
+      "K103N — class-wide NNRTI resistance mutation; single mutation confers high-level resistance to efavirenz and nevirapine",
+      "Y188L, G190A/S, V179D — common NNRTI resistance mutations",
+      "K101P, K101E — reduce NNRTI binding",
+      "Transmitted drug resistance (TDR) — NNRTI resistance common in treatment-naive patients in some settings (K103N)"
+    ],
+    spectrum: "HIV-1 only (not HIV-2, which is intrinsically resistant to NNRTIs)",
+    notes: "CNS side effects (vivid dreams, dizziness, depression) common especially first weeks. Teratogenic (avoid in 1st trimester). Potent CYP3A4 inducer — significant drug interactions. Being phased out in favour of DTG-based regimens."
+  },
+  {
+    id: "dolutegravir",
+    name: "Dolutegravir (DTG, Tivicay)",
+    class: "Antiretrovirals",
+    subclass: "INSTIs (Integrase Strand Transfer Inhibitors)",
+    moa: "Binds the active site of HIV integrase (chelates the Mg²+ ions in the DDE catalytic motif) → blocks strand transfer step — prevents insertion of viral cDNA into host cell genome. DTG has slow dissociation rate from integrase (long half-life at binding site) → high genetic barrier to resistance.",
+    mor: [
+      "R263K — most common DTG-selected mutation; reduces viral fitness and integrase activity",
+      "G118R, H51Y, G193E — DTG-associated mutations (rare in clinical practice with naive patients)",
+      "Pre-existing INSTI resistance mutations (N155H, G140S+Q148H/R/K — select for raltegravir/elvitegravir) can affect DTG at high levels",
+      "Very high genetic barrier — resistance rarely emerges in treatment-naive patients on DTG-based regimens"
+    ],
+    spectrum: "HIV-1, HIV-2 (limited data)",
+    notes: "WHO preferred first-line agent. Neural tube defect risk in early pregnancy (peri-conception) — counsel women of childbearing age. Dolutegravir + lamivudine (Dovato) — two-drug regimen. Part of Triumeq, Symtuza."
+  },
+  {
+    id: "maraviroc",
+    name: "Maraviroc (MVC, Celsentri)",
+    class: "Antiretrovirals",
+    subclass: "CCR5 co-receptor antagonists / Entry inhibitors",
+    moa: "Binds CCR5 co-receptor on host CD4+ T cells — allosteric, non-competitive binding induces conformational change in CCR5 extracellular loops, preventing binding of HIV-1 gp120 V3 loop → blocks CCR5-tropic virus entry. Does NOT target the virus directly — targets the host receptor.",
+    mor: [
+      "Viral tropism switch: CCR5-tropic → CXCR4-tropic or dual-tropic virus (pre-existing CXCR4-tropic virus outgrows under maraviroc pressure) — not true resistance",
+      "V3 loop mutations in gp120 allowing CCR5 binding despite altered CCR5 conformation",
+      "Requirement: tropism testing (Trofile assay / genotypic tropism) MUST be performed before use — CCR5-tropic only"
+    ],
+    spectrum: "HIV-1 (CCR5-tropic strains only)",
+    notes: "Tropism assay required before prescribing. Not for CXCR4 or mixed-tropic virus. Generally well-tolerated. Used as part of salvage regimens or in CCR5-tropic virologically suppressed patients."
+  },
+  {
+    id: "lopinavir-ritonavir",
+    name: "Lopinavir/Ritonavir (LPV/r, Kaletra)",
+    class: "Antiretrovirals",
+    subclass: "PIs (Protease Inhibitors)",
+    moa: "Lopinavir: competitive inhibitor of HIV aspartyl protease. Binds the active site of protease, preventing cleavage of Gag-Pol polyprotein into functional viral proteins → produces immature, non-infectious virions. Ritonavir: pharmacokinetic booster — potent CYP3A4 inhibitor, increases lopinavir plasma levels (Cmax/AUC/trough), not used for its own antiviral activity at current doses.",
+    mor: [
+      "Multiple lopinavir resistance mutations required for significant resistance (high genetic barrier): I54V/L, V82A/F/S/T, I84V, L90M, M46I/L, K20I/R, L10F/I/R/V",
+      "PI mutations accumulate on failing PI-based regimens (sequential mutation patterns)",
+      "Ritonavir boosting lowers the risk of resistance compared to unboosted PI"
+    ],
+    spectrum: "HIV-1 (HIV-2 has intrinsically reduced PI susceptibility at some positions)",
+    notes: "GI side effects (diarrhoea), lipid abnormalities, hepatotoxicity. Significant drug interactions via CYP3A4 (ritonavir). Being replaced by boosted darunavir or DTG-based regimens in most settings."
+  },
+  {
+    id: "doravirine",
+    name: "Doravirine (DOR, Pifeltro)",
+    class: "Antiretrovirals",
+    subclass: "NNRTIs",
+    moa: "2nd generation NNRTI. Binds allosteric hydrophobic pocket in HIV RT. Designed with structural modifications (pyridone ring system with halogen substituents) that allow activity despite common NNRTI resistance mutations (K103N does NOT cause resistance to doravirine). Once-daily dosing.",
+    mor: [
+      "V106A/I, V106M (especially in HIV-2-like contexts), A98G — reduce doravirine activity",
+      "F227C/L combined with other mutations",
+      "K103N — does NOT confer resistance (key advantage over efavirenz/nevirapine)",
+      "Y188L — reduced susceptibility to doravirine"
+    ],
+    spectrum: "HIV-1 (including K103N variants)",
+    notes: "Fewer CNS effects than efavirenz. No teratogenicity signal. Not a CYP inducer — fewer drug interactions. Co-formulated with 3TC/TDF as Delstrigo."
+  },
+
+  // ─── ANTI-HEPATITIS DRUGS ───
+  {
+    id: "sofosbuvir",
+    name: "Sofosbuvir (SOF, Sovaldi)",
+    class: "Anti-HCV direct-acting antivirals",
+    subclass: "NS5B polymerase inhibitors (NIs)",
+    moa: "Prodrug: metabolised intracellularly to SOF-TP (uridine triphosphate analogue). Incorporated into HCV RNA by NS5B RNA-dependent RNA polymerase (RdRp) → chain termination (acts as obligate chain terminator). Pangenotypic activity (effective against all 6 major HCV genotypes).",
+    mor: [
+      "S282T mutation in NS5B — reduces SOF-TP incorporation; rare in treatment-naive patients but selected under treatment failure",
+      "Resistance is rare with SOF — S282T reduces viral fitness significantly",
+      "Non-structural changes to NS5B active site (very uncommon)"
+    ],
+    spectrum: "HCV genotypes 1–6 (pangenotypic)",
+    notes: "Backbone of all modern HCV treatment regimens. Always used in combination. Renal failure (GFR <30): avoid with certain NS5A inhibitors. Serious bradycardia if combined with amiodarone."
+  },
+  {
+    id: "velpatasvir",
+    name: "Velpatasvir (VEL)",
+    class: "Anti-HCV direct-acting antivirals",
+    subclass: "NS5A inhibitors",
+    moa: "Binds NS5A replication complex protein. NS5A is essential for HCV replication and virion assembly — inhibition blocks RNA replication and viral particle assembly. Velpatasvir has pangenotypic activity and potent picomolar EC50. Used as Epclusa (SOF/VEL) or Vosevi (SOF/VEL/voxilaprevir).",
+    mor: [
+      "NS5A resistance-associated substitutions (RASs): L31M/V, Y93H/N — reduce velpatasvir activity (higher potency means higher genetic barrier than earlier NS5A inhibitors)",
+      "Q30H, L31M, Y93H/N — major NS5A RASs",
+      "Pre-treatment NS5A RASs affect SVR rates in some genotypes (particularly GT3)"
+    ],
+    spectrum: "HCV genotypes 1–6 (pangenotypic), especially GT3",
+    notes: "Epclusa (SOF/VEL) is a pangenotypic regimen — 12 weeks. Baseline NS5A resistance testing may be relevant for GT3 prior treatment failure. Well tolerated."
+  },
+  {
+    id: "glecaprevir-pibrentasvir",
+    name: "Glecaprevir/Pibrentasvir (GLE/PIB, Maviret)",
+    class: "Anti-HCV direct-acting antivirals",
+    subclass: "NS3/4A protease inhibitor + NS5A inhibitor",
+    moa: "Glecaprevir (NS3/4A protease inhibitor): cleaves non-covalently to the NS3 protease catalytic site → prevents polyprotein processing. Pibrentasvir (NS5A inhibitor): blocks NS5A replication complex. Both are pangenotypic. Short treatment duration possible (8 weeks for treatment-naive non-cirrhotic).",
+    mor: [
+      "NS3: A156G/T/V, Q80K (glecaprevir RASs)",
+      "NS5A: Y93H, A30K (pibrentasvir RASs — though higher barrier than earlier NS5A inhibitors)",
+      "Combined NS3+NS5A RASs increase resistance risk",
+      "GT3 NS5A Y93H pre-treatment — reduces SVR slightly"
+    ],
+    spectrum: "HCV genotypes 1–6 (pangenotypic), including cirrhotic patients",
+    notes: "Maviret 8 weeks treatment-naive non-cirrhotic. 12 weeks for cirrhosis or prior treatment. Safe in severe renal impairment (unlike some sofosbuvir combinations). CYP inducers (rifampicin) contraindicated."
+  },
+  {
+    id: "ledipasvir-sofosbuvir",
+    name: "Ledipasvir/Sofosbuvir (LDV/SOF, Harvoni)",
+    class: "Anti-HCV direct-acting antivirals",
+    subclass: "NS5A inhibitor + NS5B NI",
+    moa: "Ledipasvir: NS5A inhibitor (same mechanism as velpatasvir but earlier generation, primarily GT1 activity). Sofosbuvir: NS5B polymerase chain terminator (pangenotypic — see above). Combination blocks two independent steps in HCV replication.",
+    mor: [
+      "NS5A: Y93H, L31M — ledipasvir RASs reduce activity (earlier-generation NS5A inhibitor)",
+      "NS5B: S282T — sofosbuvir resistance",
+      "GT1a Y93H pre-treatment RAS reduces SVR in some populations"
+    ],
+    spectrum: "HCV GT1 (primary); GT4/5/6 (limited)",
+    notes: "Harvoni: 8/12/24 weeks depending on treatment history and cirrhosis. GT2/3 — suboptimal (Epclusa preferred). Older regimen — largely superseded by pangenotypic regimens in resource-replete settings."
+  },
+  {
+    id: "voxilaprevir",
+    name: "Voxilaprevir (VOX)",
+    class: "Anti-HCV direct-acting antivirals",
+    subclass: "NS3/4A protease inhibitors (pangenotypic)",
+    moa: "Pangenotypic NS3/4A serine protease inhibitor — binds covalently (macrocyclic) to the NS3 protease active site. Prevents HCV polyprotein processing. Enhanced potency vs earlier NS3 inhibitors (simeprevir). Used as Vosevi (SOF/VEL/VOX) — pangenotypic triple regimen for retreatment.",
+    mor: [
+      "NS3: A156G/T — voxilaprevir resistance (reduces binding)",
+      "Q80K — NS3 polymorphism, reduces some NS3 inhibitors but less impact on voxilaprevir",
+      "High barrier to resistance with triple combination (SOF+VEL+VOX)"
+    ],
+    spectrum: "HCV genotypes 1–6 (pangenotypic); especially for NS5A-inhibitor-experienced patients",
+    notes: "Vosevi 12 weeks: retreatment after NS5A inhibitor failure, or GT3 treatment-naive with NS5A RASs. Excellent SVR rates for difficult-to-treat genotypes."
+  },
+  {
+    id: "bulevirtide",
+    name: "Bulevirtide (Hepcludex)",
+    class: "Anti-HDV / Anti-HBV entry inhibitors",
+    subclass: "Entry inhibitors",
+    moa: "Synthetic N-acylated peptide derived from the preS1 domain of HBV large surface antigen (L-HBsAg). Competitively blocks binding of HBV and HDV to NTCP (sodium-taurocholate co-transporting polypeptide, SLC10A1) — the shared entry receptor on hepatocytes. Prevents HBV and HDV infection of new cells. First-in-class entry inhibitor for HDV.",
+    mor: [
+      "NTCP receptor mutations (theoretical — not yet clinically documented)",
+      "Limited clinical resistance data (drug approved 2020/2023)",
+      "HDV genome mutations that alter preS1-like sequences (theoretical)"
+    ],
+    spectrum: "HDV (hepatitis delta) — only effective treatment; also reduces HBV viremia",
+    notes: "EMA approved 2020 (conditional), FDA approved 2023. Subcutaneous injection. Used with pegylated interferon-alpha in some protocols. Bile acid elevations (mechanism-based effect of NTCP inhibition). HDV requires HBV co-infection."
+  },
+  {
+    id: "elbasvir-grazoprevir",
+    name: "Elbasvir/Grazoprevir (EBR/GZR, Zepatier)",
+    class: "Anti-HCV direct-acting antivirals",
+    subclass: "NS5A inhibitor + NS3/4A protease inhibitor",
+    moa: "Elbasvir: NS5A inhibitor (GT1a, 1b, 4 activity). Grazoprevir: NS3/4A serine protease inhibitor. Dual mechanism blocking HCV polyprotein processing and RNA replication complex formation.",
+    mor: [
+      "NS5A RASs in GT1a: Q30R/H, L31M/V, Y93H — pre-treatment NS5A testing required for GT1a",
+      "NS3: D168V/A — grazoprevir resistance",
+      "GT1a with multiple NS5A RASs — extend treatment to 16 weeks with ribavirin"
+    ],
+    spectrum: "HCV GT1, GT4",
+    notes: "Zepatier 12 weeks (± ribavirin for GT1a with NS5A RASs). Safe in severe renal impairment (no renal dose adjustment — unlike sofosbuvir combinations). CYP3A4/P-gp interactions with grazoprevir."
+  },
+
+  // ─── ANTI-INFLUENZA ───
+  {
+    id: "oseltamivir",
+    name: "Oseltamivir (Tamiflu)",
+    class: "Anti-influenza drugs",
+    subclass: "Neuraminidase inhibitors",
+    moa: "Prodrug (oseltamivir phosphate) → hydrolysed to oseltamivir carboxylate (active form). Competitively inhibits influenza neuraminidase (sialidase, NA) by mimicking the transition state of sialic acid cleavage. Neuraminidase cleaves sialic acid from cell surface glycoproteins, allowing newly formed virions to be released and spread. Inhibition traps virions at the cell surface, limiting spread.",
+    mor: [
+      "H275Y (N1 numbering) — most important oseltamivir resistance mutation; selects during treatment; H1N1pdm09 seasonal strains with this mutation have emerged",
+      "R292K — oseltamivir + zanamivir resistance in influenza B and H3N2",
+      "N295S, I223R — reduced susceptibility mutations",
+      "Intrinsic reduced sensitivity: influenza B compared to influenza A"
+    ],
+    spectrum: "Influenza A and B (treatment and prophylaxis)",
+    notes: "Most effective if started <48h of symptom onset. Adjust for renal impairment. Oseltamivir-resistant H1N1 (H275Y) should use zanamivir or baloxavir. Seasonal flu prophylaxis."
+  },
+  {
+    id: "zanamivir",
+    name: "Zanamivir (Relenza)",
+    class: "Anti-influenza drugs",
+    subclass: "Neuraminidase inhibitors",
+    moa: "Directly mimics sialic acid transition state — binds NA active site more tightly than oseltamivir (does not require bulky lipophilic group). Inhaled (powder for inhalation) for local airway delivery. IV zanamivir available for severe/hospitalised cases via compassionate use. Activity against oseltamivir-resistant strains (H275Y does not affect zanamivir).",
+    mor: [
+      "R152K — zanamivir resistance (rare)",
+      "E119G/A/D — zanamivir-specific resistance mutations",
+      "R292K — dual resistance (oseltamivir + zanamivir)"
+    ],
+    spectrum: "Influenza A and B; H275Y-resistant A(H1N1)pdm09",
+    notes: "Inhaled formulation — poor for critically ill patients (IV use via compassionate access). Bronchospasm risk in asthma/COPD. Not available in many countries as IV."
+  },
+  {
+    id: "baloxavir",
+    name: "Baloxavir Marboxil (Xofluza)",
+    class: "Anti-influenza drugs",
+    subclass: "Cap-dependent endonuclease inhibitors",
+    moa: "Novel mechanism — inhibits influenza cap-dependent endonuclease (CEN), the PA subunit of the influenza RNA-dependent RNA polymerase (RdRp) complex. PA endonuclease cleaves the 5'-capped RNA primers from host mRNAs ('cap-snatching') which influenza uses to initiate viral mRNA synthesis. Single oral dose in uncomplicated influenza.",
+    mor: [
+      "PA I38T/F/M mutation — most common baloxavir resistance mutation, selected during treatment in children/immunocompromised; reduces CEN binding",
+      "PA E23K, PA A37S — additional mutations reducing susceptibility",
+      "No cross-resistance with neuraminidase inhibitors (different target)"
+    ],
+    spectrum: "Influenza A (including highly pathogenic avian H5N1) and B; single dose",
+    notes: "FDA approved 2018. Single-dose convenience. PA I38T pre-existing variants at low frequency — can expand on treatment. Also studied for H5N1 (avian influenza) treatment. Drug interactions with polyvalent cations (calcium, iron)."
+  },
+
+  // ─── ANTI-HERPESVIRUS ───
+  {
+    id: "aciclovir",
+    name: "Aciclovir (Acyclovir, Zovirax)",
+    class: "Anti-herpesvirus drugs",
+    subclass: "Nucleoside analogues",
+    moa: "Prodrug. Step 1: monophosphorylated by herpesvirus thymidine kinase (TK) — not efficiently phosphorylated in uninfected cells → selective toxicity. Step 2: further phosphorylation by cellular kinases → aciclovir triphosphate. Step 3: ACV-TP is incorporated by viral DNA polymerase (UL30) → chain termination (lacks 3'-OH). Also inhibits viral polymerase as competitive inhibitor. Selective for HSV-1, HSV-2, VZV.",
+    mor: [
+      "TK mutations (most common — UL23 gene): deletion/truncation/missense mutations reducing TK activity → reduced prodrug phosphorylation → most common mechanism in immunocompromised patients",
+      "DNA polymerase mutations (UL30) — reduced ACV-TP binding or incorporation; less common but can cause cross-resistance with ganciclovir",
+      "TK alteration affects ganciclovir susceptibility if TK needed for GCV activation"
+    ],
+    spectrum: "HSV-1, HSV-2, VZV (less active); EBV, CMV (inadequate — require ganciclovir/foscarnet)",
+    notes: "IV for severe/encephalitis/neonatal. Oral for cold sores, genital herpes. Dose-adjust for renal impairment. Crystalluria if poorly hydrated IV. Encephalitis: high-dose IV (10 mg/kg 8-hourly)."
+  },
+  {
+    id: "valaciclovir",
+    name: "Valaciclovir, Famciclovir, Penciclovir",
+    class: "Anti-herpesvirus drugs",
+    subclass: "Nucleoside analogues (oral prodrugs)",
+    moa: "Valaciclovir: L-valine ester of aciclovir → hydrolysed by intestinal esterases to aciclovir; much higher oral bioavailability (55% vs 15-30% for aciclovir). Identical mechanism to aciclovir once activated (TK → ACV-TP → chain termination). Famciclovir: prodrug of penciclovir (6'-deoxypenciclovir). Penciclovir: activated by viral TK → penciclovir triphosphate → competitive inhibitor of viral DNA polymerase. PCV-TP persists longer intracellularly than ACV-TP → longer antiviral effect per dose.",
+    mor: [
+      "Same as aciclovir: TK mutations (UL23) and DNA polymerase mutations (UL30)",
+      "Cross-resistance between aciclovir and penciclovir/famciclovir (both require TK activation)",
+      "TK-null mutants resistant to all TK-dependent antivirals"
+    ],
+    spectrum: "HSV-1, HSV-2, VZV",
+    notes: "Valaciclovir/famciclovir: superior oral bioavailability, fewer tablets needed. Valaciclovir high-dose used for CMV prophylaxis in transplant (1g 4× daily). Famciclovir: once-daily for recurrent genital herpes."
+  },
+  {
+    id: "ganciclovir",
+    name: "Ganciclovir (GCV) & Valganciclovir (vGCV, Valcyte)",
+    class: "Anti-herpesvirus drugs",
+    subclass: "Nucleoside analogues (CMV-active)",
+    moa: "Ganciclovir: acyclic guanosine analogue. Phosphorylated by CMV UL97 kinase (also HSV TK). GCV-triphosphate: competitive inhibitor of CMV DNA polymerase (UL54) with ~40× greater affinity than cellular DNA polymerases. Chain termination. Valganciclovir: prodrug with 10× better oral bioavailability than ganciclovir.",
+    mor: [
+      "UL97 mutations (most common — reduces phosphorylation of ganciclovir): M460V/I, A594V, L595S, C592G, H520Q — prevent GCV activation",
+      "UL54 (DNA polymerase) mutations — reduce GCV-TP binding or discrimination; cause cross-resistance with foscarnet/cidofovir",
+      "High viral load/prolonged exposure/immunosuppression — main risk factors for resistance emergence"
+    ],
+    spectrum: "CMV (first-line), HSV (less potent than aciclovir), EBV (limited)",
+    notes: "Myelosuppression (neutropenia, thrombocytopenia) — major toxicity; monitor FBC. UL97/UL54 genotyping for resistance. Valganciclovir: oral CMV prophylaxis/preemptive therapy in transplant patients. Teratogenic and carcinogenic in animals."
+  },
+  {
+    id: "cidofovir",
+    name: "Cidofovir (Vistide)",
+    class: "Anti-herpesvirus drugs",
+    subclass: "Nucleotide analogues",
+    moa: "Acyclic nucleotide phosphonate — already has a phosphate group (unlike nucleosides). Phosphorylated by cellular kinases (does NOT require viral kinase activation → active against TK-deficient mutants). Cidofovir diphosphate: potent competitive inhibitor of viral DNA polymerases (CMV UL54, HSV, adenovirus, poxvirus polymerases). Long intracellular half-life allowing weekly dosing.",
+    mor: [
+      "UL54 mutations (DNA polymerase): A987G, D588N, L501I/F — can cause cross-resistance with ganciclovir",
+      "Independent of UL97 — active against UL97-mutant GCV-resistant CMV",
+      "Intrinsic reduced susceptibility of some CMV strains"
+    ],
+    spectrum: "CMV retinitis (second-line/resistant), aciclovir-resistant HSV, adenovirus, smallpox/mpox (cidofovir-derived brincidofovir)",
+    notes: "Nephrotoxicity (must give probenecid + IV hydration with each dose). IV once weekly then fortnightly. Contraindicated with other nephrotoxins. Brincidofovir (CMX001): lipid-conjugated cidofovir prodrug with oral bioavailability, less nephrotoxic."
+  },
+  {
+    id: "foscarnet",
+    name: "Foscarnet (Foscavir, Phosphonoformic acid)",
+    class: "Anti-herpesvirus drugs",
+    subclass: "Pyrophosphate analogues",
+    moa: "Inorganic pyrophosphate analogue. Directly inhibits viral DNA polymerases and RT by binding the pyrophosphate-binding site (non-competitive with nucleotides) — prevents pyrophosphate release during DNA elongation. Does NOT require phosphorylation by viral or cellular kinases → active against TK-deficient and UL97-mutant viruses.",
+    mor: [
+      "UL54 mutations (CMV DNA polymerase): L802M, E756K, V715M — reduce foscarnet binding",
+      "Some UL54 mutations confer cross-resistance between foscarnet and ganciclovir",
+      "Independent of TK/UL97 — active against aciclovir-/ganciclovir-resistant strains via TK/UL97 mutations"
+    ],
+    spectrum: "CMV (ganciclovir-resistant), aciclovir-resistant HSV/VZV, EBV, HBV",
+    notes: "Nephrotoxicity (monitor creatinine, electrolytes), electrolyte disturbances (Ca²+, Mg²+, PO4²−, K+). Penile/vulval ulceration. Renal hydration mandatory. Reserved for resistant disease or toxicity to ganciclovir."
+  },
+
+  // ─── MISCELLANEOUS ANTIVIRALS ───
+  {
+    id: "tecovirimat",
+    name: "Tecovirimat (TPOXX, ST-246)",
+    class: "Antivirals (poxvirus-specific)",
+    subclass: "VP37 envelope protein inhibitors",
+    moa: "Inhibits the poxvirus F13L protein (VP37) — a key component of viral envelope maturation. VP37 is required for wrapping intracellular mature virions (IMV) in additional membrane layers to form wrapped virions (EEV/CEV) which are needed for cell-to-cell spread and long-range dissemination. Tecovirimat blocks this envelopment step → virus remains cell-associated → limited spread.",
+    mor: [
+      "F13L mutations (e.g. A180T, D268Y) — reduce tecovirimat binding to VP37",
+      "Resistance can emerge under treatment in immunocompromised patients",
+      "Limited natural resistance data (drug approved 2018 for smallpox; used in mpox 2022 outbreak)"
+    ],
+    spectrum: "Orthopoxviruses: smallpox (variola), mpox (monkeypox), vaccinia, cowpox",
+    notes: "Used extensively in mpox 2022 outbreak. Oral and IV formulations. FDA approved for smallpox (2018); Emergency IND/compassionate use for mpox. Resistance emerging in immunocompromised mpox patients."
+  },
+  {
+    id: "ribavirin",
+    name: "Ribavirin (Virazole, Copegus)",
+    class: "Nucleoside analogues (broad antiviral)",
+    subclass: "Nucleoside analogues",
+    moa: "Multiple proposed mechanisms: (1) intracellularly phosphorylated to RTP → competitive inhibitor of IMP dehydrogenase (IMPDH) → reduces GTP pool → impairs RNA-dependent RNA synthesis; (2) RTP inhibits viral RNA polymerases directly; (3) mutagenic activity — incorporated into viral RNA causing lethal hypermutation; (4) immunomodulatory effects (Th1/Th2 shift). Predominantly used in combination with DAAs for HCV and as aerosol for RSV.",
+    mor: [
+      "Resistance not well-defined for ribavirin (possibly because multiple mechanisms make it harder to escape via single mutations)",
+      "Error-prone mechanism (mutagenesis): conceptually, resistance would require corrective polymerase — not documented",
+      "Modern HCV DAA regimens have eliminated need for ribavirin in most cases"
+    ],
+    spectrum: "HCV (with interferons/DAAs), RSV (inhaled), HPS (hantavirus pulmonary syndrome), haemorrhagic fever viruses (Lassa, CCHF — IV), viral meningitis",
+    notes: "Haemolytic anaemia (major toxicity). Teratogenic. Category X in pregnancy. Inhaled for RSV in immunocompromised/severe neonatal disease. Being phased out in HCV treatment as DAA combinations achieve >95% SVR."
+  },
+
+  // ─── ANTIPARASITICS ───
+  {
+    id: "antimalarials",
+    name: "Anti-malarials (Chloroquine, Artemisinin, Mefloquine, Atovaquone-Proguanil, Primaquine, Quinine)",
+    class: "Antiparasitics",
+    subclass: "Anti-malarials",
+    moa: "Chloroquine/Hydroxychloroquine: accumulates in parasite digestive vacuole, inhibits haem polymerase (prevents haem detoxification → toxic free haem accumulates). Artemisinin compounds (artesunate, artemether): activated by intraparasitic free iron/haem → reactive oxygen/carbon radicals → damage multiple targets (proteins, membranes, DNA). Mefloquine: disrupts vacuole integrity by haem interaction. Atovaquone: inhibits mitochondrial electron transport (cytochrome bc1 complex, complex III). Proguanil: DHFR inhibitor (synergistic with atovaquone). Primaquine: redox-active, generates ROS in parasite mitochondria — also against hepatic hypnozoites (P. vivax/ovale radical cure).",
+    mor: [
+      "PfCRT (K76T mutation) — chloroquine resistance transporter in P. falciparum; exports chloroquine from vacuole",
+      "PfMDR1 amplification — additional efflux of antimalarials",
+      "Kelch13 mutations (Plasmodium falciparum — C580Y, R539T, I543T) — artemisinin partial resistance; ring stage survival; ART-R (Southeast Asia, emerging Africa)",
+      "PfDHFR mutations (pyrimethamine resistance): N51I, C59R, S108N, I164L (quadruple mutant = high resistance)",
+      "Cytochrome b (Cyt-b) mutations (Y268C/S/N) — atovaquone resistance (single-step, high-level)",
+      "G6PD deficiency — not resistance per se, but primaquine causes haemolysis"
+    ],
+    spectrum: "Plasmodium falciparum, P. vivax, P. ovale, P. malariae; Babesia (atovaquone-azithromycin)",
+    notes: "Artemisinin-based combination therapy (ACT) is WHO first-line for uncomplicated P. falciparum. Artesunate IV for severe malaria. G6PD testing before primaquine. Atovaquone-proguanil (Malarone): prophylaxis and treatment."
+  },
+  {
+    id: "anti-amoeba",
+    name: "Anti-amoebicide / Anti-Giardia (Metronidazole, Tinidazole, Diloxanide, Paromomycin)",
+    class: "Antiparasitics",
+    subclass: "Anti-amoebicidal / Anti-protozoal",
+    moa: "Metronidazole/Tinidazole: same mechanism as above (nitroimidazoles) — active against anaerobic trophozoites of Entamoeba histolytica and Giardia lamblia (reduced by ferredoxin → toxic radical intermediates → DNA damage). Diloxanide furoate: luminal amoebi­cide — mechanism not fully defined; possibly inhibits chitin synthesis in cyst wall. Paromomycin: aminoglycoside active in gut lumen → ribosomal inhibition of intestinal amoebae/Giardia; also for cryptosporidiosis.",
+    mor: [
+      "Metronidazole resistance in Giardia: nim-like genes, altered ferredoxin expression, thioredoxin reductase pathway mutations",
+      "Entamoeba resistance to metronidazole — rare in clinical practice",
+      "Paromomycin: limited intrinsic resistance in gut protozoa"
+    ],
+    spectrum: "Entamoeba histolytica (invasive and luminal), Giardia lamblia, Trichomonas vaginalis, Blastocystis hominis",
+    notes: "Metronidazole + diloxanide furoate: amoebic colitis/abscess (metronidazole clears invasive disease; diloxanide clears luminal cysts). Tinidazole: single-dose regimen for Giardia. Paromomycin for cryptosporidiosis in immunocompromised."
+  },
+  {
+    id: "anti-trypanosomal",
+    name: "Anti-Trypanosomal Drugs (Suramin, Pentamidine, Melarsoprol, Eflornithine, Fexinidazole, Nifurtimox-Eflornithine)",
+    class: "Antiparasitics",
+    subclass: "Anti-trypanosomals",
+    moa: "Suramin (HAT stage 1): inhibits multiple parasite enzymes (glycolytic enzymes, NADH oxidase). Pentamidine (HAT/Leishmania): disrupts kinetoplast DNA, mitochondrial membrane potential. Melarsoprol (stage 2 HAT): arsenical; inhibits trypanothione reductase; interacts with parasite thiol metabolism — highly toxic. Eflornithine (DFMO): irreversibly inhibits ornithine decarboxylase (ODC) → blocks polyamine synthesis → impairs cell division (T. brucei gambiense). Nifurtimox (Chagas): nitroreductase activation → ROS → DNA/protein damage in trypanosomes. Fexinidazole (HAT): nitroimidazole prodrug → active metabolites damage trypanosome DNA.",
+    mor: [
+      "TbAT1 transporter mutations — reduce melarsoprol/pentamidine uptake (adenosine transporter)",
+      "HAPT1 mutations (high-affinity pentamidine/melarsoprol transporter)",
+      "Upregulation of trypanothione synthesis — compensating for melarsoprol effects",
+      "Fexinidazole resistance: mutations in nitroreductase (NTR)",
+      "Eflornithine: ODC gene amplification or overexpression"
+    ],
+    spectrum: "Trypanosoma brucei (gambiense/rhodesiense — HAT/sleeping sickness); T. cruzi (Chagas disease); Leishmania spp.",
+    notes: "Melarsoprol causes post-treatment reactive encephalopathy (10% mortality). NECT (nifurtimox-eflornithine combination therapy) preferred for stage 2 T.b. gambiense. Fexinidazole: first oral drug for all HAT stages. Benznidazole/nifurtimox for Chagas disease."
+  }
+];
+// ─── Theme toggle ─────────────────────────────────────
+(function () {
+  var toggle = document.querySelector('[data-theme-toggle]');
+  var root = document.documentElement;
+  var theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  function setIcon(t) {
+    if (!toggle) return;
+    toggle.innerHTML = t === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+  setIcon(theme);
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      setIcon(theme);
+    });
+  }
+})();
+
+// ─── App state ────────────────────────────────────────
+var activeId = null;
+var activeFilter = 'All';
+var searchQuery = '';
+
+// ─── DOM refs ─────────────────────────────────────────
+var searchInput   = document.getElementById('searchInput');
+var clearBtn      = document.getElementById('clearSearch');
+var drugListEl    = document.getElementById('drugList');
+var classSelect   = document.getElementById('classSelect');
+var statsBar      = document.getElementById('statsBar');
+var totalCountEl  = document.getElementById('totalCount');
+var welcomeState  = document.getElementById('welcomeState');
+var drugDetailEl  = document.getElementById('drugDetail');
+var detailClass   = document.getElementById('detailClass');
+var detailName    = document.getElementById('detailName');
+var detailSub     = document.getElementById('detailSub');
+var detailMoa     = document.getElementById('detailMoa');
+var detailMor     = document.getElementById('detailMor');
+var detailSpectrum= document.getElementById('detailSpectrum');
+var detailNotes   = document.getElementById('detailNotes');
+var notesWrap     = document.getElementById('notesWrap');
+
+// ─── Build class dropdown ─────────────────────────────
+totalCountEl.textContent = DRUGS.length;
+
+var allClasses = ['All'].concat(DRUGS.reduce(function (acc, d) {
+  if (acc.indexOf(d.class) === -1) acc.push(d.class);
+  return acc;
+}, []));
+
+allClasses.forEach(function (cls) {
+  var opt = document.createElement('option');
+  opt.value = cls;
+  opt.textContent = cls === 'All' ? 'All classes' : cls;
+  classSelect.appendChild(opt);
+});
+
+classSelect.addEventListener('change', function () {
+  activeFilter = classSelect.value;
+  renderList();
+});
+
+// ─── Search ───────────────────────────────────────────
+searchInput.addEventListener('input', function () {
+  searchQuery = searchInput.value.trim().toLowerCase();
+  clearBtn.style.display = searchQuery ? 'flex' : 'none';
+  renderList();
+});
+clearBtn.addEventListener('click', function () {
+  searchInput.value = '';
+  searchQuery = '';
+  clearBtn.style.display = 'none';
+  searchInput.focus();
+  renderList();
+});
+
+// ─── Render list ──────────────────────────────────────
+function renderList() {
+  var filtered = DRUGS.filter(function (d) {
+    if (activeFilter !== 'All' && d.class !== activeFilter) return false;
+    if (!searchQuery) return true;
+    return (
+      d.name.toLowerCase().indexOf(searchQuery) > -1 ||
+      d.class.toLowerCase().indexOf(searchQuery) > -1 ||
+      d.subclass.toLowerCase().indexOf(searchQuery) > -1 ||
+      d.moa.toLowerCase().indexOf(searchQuery) > -1 ||
+      d.mor.some(function (m) { return m.toLowerCase().indexOf(searchQuery) > -1; })
+    );
+  });
+
+  drugListEl.innerHTML = '';
+
+  if (filtered.length === 0) {
+    drugListEl.innerHTML = '<div class="no-results">No drugs found</div>';
+    statsBar.textContent = '0 results';
+    return;
+  }
+
+  // Group by class
+  var groups = {};
+  var groupOrder = [];
+  filtered.forEach(function (d) {
+    if (!groups[d.class]) { groups[d.class] = []; groupOrder.push(d.class); }
+    groups[d.class].push(d);
+  });
+
+  groupOrder.forEach(function (cls) {
+    var label = document.createElement('div');
+    label.className = 'group-label';
+    label.innerHTML = cls + ' <span class="group-count">(' + groups[cls].length + ')</span>';
+    drugListEl.appendChild(label);
+
+    groups[cls].forEach(function (drug) {
+      var btn = document.createElement('button');
+      btn.className = 'drug-item' + (drug.id === activeId ? ' active' : '');
+      btn.setAttribute('data-drug-id', drug.id);
+      var span = document.createElement('span');
+      span.className = 'drug-item-name';
+      span.textContent = drug.name;
+      btn.appendChild(span);
+      btn.addEventListener('click', function () { selectDrug(drug.id); });
+      drugListEl.appendChild(btn);
+    });
+  });
+
+  statsBar.textContent = filtered.length + ' of ' + DRUGS.length + ' agents';
+}
+
+// ─── Select drug ──────────────────────────────────────
+function selectDrug(id) {
+  activeId = id;
+  var drug = null;
+  for (var i = 0; i < DRUGS.length; i++) {
+    if (DRUGS[i].id === id) { drug = DRUGS[i]; break; }
+  }
+  if (!drug) return;
+
+  // Update active styles
+  document.querySelectorAll('.drug-item').forEach(function (el) {
+    el.classList.toggle('active', el.getAttribute('data-drug-id') === id);
+  });
+
+  // Populate detail panel
+  detailClass.textContent = drug.class;
+  detailName.textContent = drug.name;
+  detailSub.textContent = drug.subclass;
+  detailMoa.textContent = drug.moa;
+
+  detailMor.innerHTML = '';
+  drug.mor.forEach(function (item) {
+    var li = document.createElement('li');
+    li.textContent = item;
+    detailMor.appendChild(li);
+  });
+
+  detailSpectrum.textContent = drug.spectrum;
+
+  if (drug.notes) {
+    detailNotes.textContent = drug.notes;
+    notesWrap.style.display = '';
+  } else {
+    notesWrap.style.display = 'none';
+  }
+
+  welcomeState.style.display = 'none';
+  drugDetailEl.style.display = 'block';
+
+  // Scroll content area to top
+  var ca = document.getElementById('contentArea');
+  if (ca) ca.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // On mobile: scroll the drug item into view in the sidebar
+  var activeBtn = drugListEl.querySelector('.drug-item.active');
+  if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+}
+
+// Kick off
+renderList();
+
+</script>
+</body>
+</html>
